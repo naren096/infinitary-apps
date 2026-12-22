@@ -9,6 +9,7 @@ import {
   addCardLiveReads,
   addCardMessageFiles,
   addCardMessagePictures,
+  addCardRowEndings,
   addCardWriterColumns,
   clearInterimAnswers,
   migrateCardEffects,
@@ -1786,4 +1787,6 @@ export const MIGRATIONS: readonly Migration[] = [
   // A task's stay (docs/saved-data-compatibility.md, "A task's stay"): its
   // own comment says what and how to undo it.
   addTaskStays,
+  // How a card's row ended; its own comment says what and how to undo it.
+  addCardRowEndings,
 ];
