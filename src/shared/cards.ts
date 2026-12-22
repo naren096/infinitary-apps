@@ -25,7 +25,7 @@ import { deviceAbilitySchema } from "./deviceAbilities.ts";
 import { deviceMakeSchema } from "./deviceArrival.ts";
 import { cardEndedSchema } from "./endedCard.ts";
 import * as m from "./i18n/messages.generated.ts";
-import { saidPartSchema } from "./i18n/said.ts";
+import { saidPartSchema, saidSchema } from "./i18n/said.ts";
 import { pastCarriedSchema } from "./pastCarried.ts";
 import { putOffUntilSchema } from "./putOff.ts";
 import { reasoningSchema, reasoningWord } from "./reasoning.ts";
@@ -890,9 +890,18 @@ export const revisionTargetSchema = z.strictObject({
     .int()
     .nonnegative()
     .max(REVISION_TARGETS_MAX + 1),
+  /** The link's words in English, for a reader that words nothing itself. */
   label: z.string().max(160),
   region: z.enum(["body", "title", "buttons", "whole", "preview"]),
   start: z.number().int().nonnegative().optional(),
+  /**
+   * The fact a body link's English was worded from when the app named the
+   * place itself - an unheaded change's number, a repeated heading's number,
+   * a heading with no words - so the window words it in its own language
+   * (`revisionTargetWords`, `revision-link-said.md`). A heading's own words
+   * carry none: they stay as their author wrote them.
+   */
+  said: saidSchema.optional(),
 });
 export type RevisionTarget = z.infer<typeof revisionTargetSchema>;
 export const cardRevisionSchema = z.strictObject({

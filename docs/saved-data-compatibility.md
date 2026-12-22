@@ -574,6 +574,7 @@ A previous build already supports declaration-only assessments, so no database m
 Migration 72 adds nullable `card_messages.revision_json`, written only by CardStore for host revision rows.
 It keeps typed source and predecessor offers, the frozen ordered destinations and whether the author closed out; legacy rows stay null.
 Current-card destinations are a read-time projection, never a rewrite of the saved list.
+A body destination the app named itself keeps the fact its English label was worded from (`said`); a build from before that fact reads such a row's links as unreadable and draws none for that row, and a later build reads them again, unchanged.
 An older build refuses the newer migration at the existing startup boundary.
 Verified pictures additionally keep an optional SHA-256 in their saved metadata for content matching; older pictures without it retain their existing copy-name normalization.
 

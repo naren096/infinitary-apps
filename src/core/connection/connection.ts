@@ -83,6 +83,7 @@ import {
   FSEVENTSD_RESOURCE_READING,
   MERGE_CARD_FILES,
   PLAN_STEPS_IN_BODY,
+  REVISION_LINK_SAID,
   SENT_FILES,
   SENT_PICTURES,
 } from "./cardCompatibility";
@@ -827,6 +828,8 @@ export function startConnection(options: ConnectionOptions): HomeConnection {
         // An older desktop reads a thread line strictly; a phone gets the pictures once it lists them.
         sent: listsChange(hello.changes, SENT_PICTURES),
         sentFiles: listsChange(hello.changes, SENT_FILES),
+        // An older desktop reads a change link strictly, so it reads its English label alone.
+        revisionSaid: listsChange(hello.changes, REVISION_LINK_SAID),
         planSteps: listsChange(hello.changes, PLAN_STEPS_IN_BODY),
         fseventsd: listsChange(hello.changes, FSEVENTSD_RESOURCE_READING),
         fseventsdAutomatic: listsChange(hello.changes, FSEVENTSD_AUTO_RESTART),
