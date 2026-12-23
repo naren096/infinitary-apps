@@ -44328,6 +44328,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `عُدّلت: ${title}`;
+      case "cs":
+        return `upraveno: ${title}`;
       case "de":
         return `überarbeitet: ${title}`;
       case "es":
@@ -44431,6 +44433,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `تغيير`;
+      case "cs":
+        return `Změna`;
       case "de":
         return `Änderung`;
       case "es":
@@ -44464,6 +44468,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `الأزرار`;
+      case "cs":
+        return `Tlačítka`;
       case "de":
         return `Schaltflächen`;
       case "es":
@@ -44510,6 +44516,17 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
             return `التغيير ${number2}`;
           default:
             return `التغيير ${number2}`;
+        }
+      case "cs":
+        switch (pluralCategory(input2.number)) {
+          case "one":
+            return `Změna ${number2}`;
+          case "few":
+            return `Změna ${number2}`;
+          case "many":
+            return `Změna ${number2}`;
+          default:
+            return `Změna ${number2}`;
         }
       case "de":
         switch (pluralCategory(input2.number)) {
@@ -44633,6 +44650,17 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
           default:
             return `${name} ${number2}`;
         }
+      case "cs":
+        switch (pluralCategory(input2.number)) {
+          case "one":
+            return `${name} ${number2}`;
+          case "few":
+            return `${name} ${number2}`;
+          case "many":
+            return `${name} ${number2}`;
+          default:
+            return `${name} ${number2}`;
+        }
       case "de":
         switch (pluralCategory(input2.number)) {
           case "one":
@@ -44740,6 +44768,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `حُدِّثت المعاينة`;
+      case "cs":
+        return `Náhled aktualizován`;
       case "de":
         return `Vorschau aktualisiert`;
       case "es":
@@ -44773,6 +44803,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `العنوان`;
+      case "cs":
+        return `Název`;
       case "de":
         return `Titel`;
       case "es":
@@ -44806,6 +44838,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `البطاقة كاملة`;
+      case "cs":
+        return `Celá karta`;
       case "de":
         return `Ganze Karte`;
       case "es":
