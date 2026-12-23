@@ -25,7 +25,7 @@ import {
   cardPresentation,
   cardWord,
   firstmateOwnCard,
-  isPreviewBody,
+  isPlayableBody,
   keepsTaskOpen,
   onStage,
   type PastCard,
@@ -706,7 +706,7 @@ export class CardService {
     const head = this.cards.get(cardId);
     if (!head?.lifecycleId || !head.offerId) return undefined;
     const changes = this.evidence.changesSinceSeen(head, head.lifecycleId, head.offerId);
-    return changes && { ...changes, preview: isPreviewBody(head.body) };
+    return changes && { ...changes, preview: isPlayableBody(head.body) };
   }
 
   /**
