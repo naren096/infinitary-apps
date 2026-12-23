@@ -66,8 +66,8 @@ const GROUPS: { parts: readonly string[]; files: readonly string[] }[] = [
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneReport.swift",
     "ios/Infinitary/InfinitaryApp/PhoneCardWords.generated.swift",
     "ios/Infinitary/InfinitaryApp/PhoneCards.swift",
-    // Whose pull request a card is about, in every card's bar, and the question before Review carefully on it
-    // (PhoneCards.swift, PhoneCardFoot.swift).
+    // Whose pull request a card is about, on the head's first line under the bar, and the question before Review
+    // carefully on it (PhoneCards.swift, PhoneCardFoot.swift).
     "ios/Infinitary/InfinitaryKit/Sources/InfinitaryKit/PhoneTheirs.swift",
     "ios/Infinitary/InfinitaryApp/PhoneStageGreeting.swift",
     "ios/Infinitary/InfinitaryApp/PhoneCardFoot.swift",
