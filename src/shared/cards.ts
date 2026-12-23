@@ -46,7 +46,7 @@ export {
   splitSettleFacts,
 } from "./settleFacts.ts";
 
-/** Eligibility uses the shown version, never the pending durable head. */
+/** Eligibility uses the card's shown version, never the pending durable head. */
 export function isReadyDecision(card: Card): boolean {
   return !card.awaiting && card.actions.length > 0;
 }
