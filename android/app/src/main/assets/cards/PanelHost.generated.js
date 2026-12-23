@@ -8752,6 +8752,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `العميل جاهز.`;
+      case "cs":
+        return `Klient je připravený.`;
       case "de":
         return `Der Client ist bereit.`;
       case "es":
@@ -20536,6 +20538,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `تثبيت Claude Code`;
+      case "cs":
+        return `Nainstalovat Claude Code`;
       case "de":
         return `Claude Code installieren`;
       case "es":
@@ -20569,6 +20573,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `تثبيت Codex CLI`;
+      case "cs":
+        return `Nainstalovat Codex CLI`;
       case "de":
         return `Codex CLI installieren`;
       case "es":
@@ -20602,6 +20608,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `تعذر على Infinitary تأكيد التثبيت. حاول مجددًا.`;
+      case "cs":
+        return `Aplikaci Infinitary se nepodařilo ověřit instalaci. Zkuste to znovu.`;
       case "de":
         return `Infinitary konnte die Installation nicht bestätigen. Versuche es erneut.`;
       case "es":
@@ -20635,6 +20643,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `جارٍ التثبيت…`;
+      case "cs":
+        return `Probíhá instalace…`;
       case "de":
         return `Installation läuft…`;
       case "es":
@@ -20669,6 +20679,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `يحتاج ${computer} إلى الوصول إلى الشبكة المحلية. اسمح لتطبيق Infinitary بذلك في إعدادات النظام › الخصوصية والأمن › الشبكة المحلية.`;
+      case "cs":
+        return `Počítač ${computer} potřebuje přístup k místní síti. Povolte ho aplikaci Infinitary v Nastavení systému › Soukromí a zabezpečení › Místní síť.`;
       case "de":
         return `${computer} braucht Zugriff auf das lokale Netzwerk. Erlaube Infinitary den Zugriff unter Systemeinstellungen › Datenschutz & Sicherheit › Lokales Netzwerk.`;
       case "es":
@@ -20703,6 +20715,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `راجع الطلب على ${computer} وحاول مجددًا.`;
+      case "cs":
+        return `Zkontrolujte dotaz na počítači ${computer} a zkuste to znovu.`;
       case "de":
         return `Prüfe die Anfrage auf ${computer} und versuche es erneut.`;
       case "es":
@@ -20736,6 +20750,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `فتح مشاركة الشاشة`;
+      case "cs":
+        return `Otevřít Sdílení obrazovky`;
       case "de":
         return `Bildschirmfreigabe öffnen`;
       case "es":
@@ -20806,6 +20822,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `ينتظر macOS ردك على ${computer}. اسمح هناك بالوصول إلى بيانات التطبيقات الأخرى أو أوقف هذا الأمر.`;
+      case "cs":
+        return `Na počítači ${computer} čeká macOS na vaši odpověď. Povolte tam přístup k datům ostatních aplikací, nebo tento příkaz zastavte.`;
       case "de":
         return `macOS wartet auf ${computer} auf deine Antwort. Erlaube dort den Zugriff auf Daten anderer Apps oder stoppe diesen Befehl.`;
       case "es":
@@ -20839,6 +20857,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `أوقفت الأمر من دون السماح بالوصول إلى بيانات التطبيقات الأخرى.`;
+      case "cs":
+        return `Příkaz se zastavil bez udělení přístupu k datům ostatních aplikací.`;
       case "de":
         return `Du hast den Befehl gestoppt, ohne den Zugriff auf Daten anderer Apps zu erlauben.`;
       case "es":
@@ -21855,6 +21875,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `إيقاف الأمر`;
+      case "cs":
+        return `Zastavit příkaz`;
       case "de":
         return `Befehl stoppen`;
       case "es":
@@ -104299,6 +104321,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `يسمح لكمبيوتر ينتظر موافقتك عندما تكون الموافقة المحلية مطلوبة.`;
+      case "cs":
+        return `Povolí čekajícímu počítači ovládání, pokud se vyžaduje místní souhlas.`;
       case "de":
         return `Erlaubt einem wartenden Computer den Zugriff, wenn eine lokale Zustimmung nötig ist.`;
       case "es":
