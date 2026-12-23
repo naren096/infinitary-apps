@@ -45,6 +45,7 @@ import {
 import type { MergeWait } from "../storage/taskRecordTypes";
 import { gitFailure } from "../workspace/git";
 import type { RepoRegistry } from "../workspace/repoRegistry";
+import { keptBatchVersions } from "./branchVersions";
 import {
   type batchVersionIn,
   type Combined,
@@ -86,7 +87,6 @@ import {
   hasMemberRefusal,
   heldVersions,
   hold,
-  keptBatchVersions,
   type LinePlace,
   nextBatchAt,
   pausedAt,
