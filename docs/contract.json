@@ -29665,6 +29665,11 @@
                                   "minimum": 0,
                                   "maximum": 9007199254740991
                                 },
+                                "persistentUntil": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "maximum": 9007199254740991
+                                },
                                 "reasoningCapabilities": {
                                   "type": "object",
                                   "properties": {
@@ -29687,6 +29692,10 @@
                                         "off",
                                         "default"
                                       ]
+                                    },
+                                    "persistent": {
+                                      "type": "boolean",
+                                      "const": true
                                     }
                                   },
                                   "required": [
@@ -74875,6 +74884,10 @@
                         "off",
                         "default"
                       ]
+                    },
+                    "persistent": {
+                      "type": "boolean",
+                      "const": true
                     }
                   },
                   "required": [
@@ -74932,6 +74945,10 @@
                           "max"
                         ]
                       },
+                      "persistent": {
+                        "type": "boolean",
+                        "const": true
+                      },
                       "effective": {
                         "type": "object",
                         "properties": {
@@ -74954,6 +74971,10 @@
                               "quick",
                               "capped"
                             ]
+                          },
+                          "persistent": {
+                            "type": "boolean",
+                            "const": true
                           }
                         },
                         "required": [
@@ -75033,6 +75054,10 @@
                         "off",
                         "default"
                       ]
+                    },
+                    "persistent": {
+                      "type": "boolean",
+                      "const": true
                     }
                   },
                   "required": [
@@ -75090,6 +75115,10 @@
                           "max"
                         ]
                       },
+                      "persistent": {
+                        "type": "boolean",
+                        "const": true
+                      },
                       "effective": {
                         "type": "object",
                         "properties": {
@@ -75112,6 +75141,10 @@
                               "quick",
                               "capped"
                             ]
+                          },
+                          "persistent": {
+                            "type": "boolean",
+                            "const": true
                           }
                         },
                         "required": [
@@ -75230,6 +75263,10 @@
                         "off",
                         "default"
                       ]
+                    },
+                    "persistent": {
+                      "type": "boolean",
+                      "const": true
                     }
                   },
                   "required": [
@@ -75287,6 +75324,10 @@
                           "max"
                         ]
                       },
+                      "persistent": {
+                        "type": "boolean",
+                        "const": true
+                      },
                       "effective": {
                         "type": "object",
                         "properties": {
@@ -75309,6 +75350,10 @@
                               "quick",
                               "capped"
                             ]
+                          },
+                          "persistent": {
+                            "type": "boolean",
+                            "const": true
                           }
                         },
                         "required": [
@@ -75388,6 +75433,10 @@
                         "off",
                         "default"
                       ]
+                    },
+                    "persistent": {
+                      "type": "boolean",
+                      "const": true
                     }
                   },
                   "required": [
@@ -75445,6 +75494,10 @@
                           "max"
                         ]
                       },
+                      "persistent": {
+                        "type": "boolean",
+                        "const": true
+                      },
                       "effective": {
                         "type": "object",
                         "properties": {
@@ -75467,6 +75520,10 @@
                               "quick",
                               "capped"
                             ]
+                          },
+                          "persistent": {
+                            "type": "boolean",
+                            "const": true
                           }
                         },
                         "required": [
@@ -75581,6 +75638,10 @@
                         "off",
                         "default"
                       ]
+                    },
+                    "persistent": {
+                      "type": "boolean",
+                      "const": true
                     }
                   },
                   "required": [
@@ -75638,6 +75699,10 @@
                           "max"
                         ]
                       },
+                      "persistent": {
+                        "type": "boolean",
+                        "const": true
+                      },
                       "effective": {
                         "type": "object",
                         "properties": {
@@ -75660,6 +75725,10 @@
                               "quick",
                               "capped"
                             ]
+                          },
+                          "persistent": {
+                            "type": "boolean",
+                            "const": true
                           }
                         },
                         "required": [
@@ -75739,6 +75808,10 @@
                         "off",
                         "default"
                       ]
+                    },
+                    "persistent": {
+                      "type": "boolean",
+                      "const": true
                     }
                   },
                   "required": [
@@ -75796,6 +75869,10 @@
                           "max"
                         ]
                       },
+                      "persistent": {
+                        "type": "boolean",
+                        "const": true
+                      },
                       "effective": {
                         "type": "object",
                         "properties": {
@@ -75818,6 +75895,10 @@
                               "quick",
                               "capped"
                             ]
+                          },
+                          "persistent": {
+                            "type": "boolean",
+                            "const": true
                           }
                         },
                         "required": [
@@ -75950,6 +76031,10 @@
                         "off",
                         "default"
                       ]
+                    },
+                    "persistent": {
+                      "type": "boolean",
+                      "const": true
                     }
                   },
                   "required": [
@@ -76007,6 +76092,10 @@
                           "max"
                         ]
                       },
+                      "persistent": {
+                        "type": "boolean",
+                        "const": true
+                      },
                       "effective": {
                         "type": "object",
                         "properties": {
@@ -76029,6 +76118,10 @@
                               "quick",
                               "capped"
                             ]
+                          },
+                          "persistent": {
+                            "type": "boolean",
+                            "const": true
                           }
                         },
                         "required": [
@@ -76108,6 +76201,10 @@
                         "off",
                         "default"
                       ]
+                    },
+                    "persistent": {
+                      "type": "boolean",
+                      "const": true
                     }
                   },
                   "required": [
@@ -76165,6 +76262,10 @@
                           "max"
                         ]
                       },
+                      "persistent": {
+                        "type": "boolean",
+                        "const": true
+                      },
                       "effective": {
                         "type": "object",
                         "properties": {
@@ -76187,6 +76288,386 @@
                               "quick",
                               "capped"
                             ]
+                          },
+                          "persistent": {
+                            "type": "boolean",
+                            "const": true
+                          }
+                        },
+                        "required": [
+                          "level"
+                        ]
+                      }
+                    }
+                  }
+                },
+                "isNew": {
+                  "type": "boolean"
+                },
+                "place": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                }
+              },
+              "required": [
+                "provider",
+                "providerLabel",
+                "id",
+                "label",
+                "slots"
+              ]
+            }
+          },
+          "usingDefaults": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "models",
+          "byName",
+          "usingDefaults"
+        ]
+      }
+    },
+    "inf:models:reasoning:persistent:set": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "string",
+            "enum": [
+              "premium",
+              "high",
+              "medium",
+              "low"
+            ]
+          }
+        ],
+        "items": false,
+        "minItems": 2,
+        "maxItems": 2
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "models": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "provider": {
+                  "type": "string"
+                },
+                "providerLabel": {
+                  "type": "string"
+                },
+                "id": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "slots": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "premium",
+                      "high",
+                      "medium",
+                      "low"
+                    ]
+                  }
+                },
+                "reasoningCapabilities": {
+                  "type": "object",
+                  "properties": {
+                    "levels": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "enum": [
+                          "low",
+                          "medium",
+                          "high",
+                          "xhigh",
+                          "max"
+                        ]
+                      }
+                    },
+                    "fixed": {
+                      "type": "string",
+                      "enum": [
+                        "off",
+                        "default"
+                      ]
+                    },
+                    "persistent": {
+                      "type": "boolean",
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "levels"
+                  ]
+                },
+                "speed": {
+                  "type": "string",
+                  "enum": [
+                    "standard",
+                    "fast",
+                    "ultrafast"
+                  ]
+                },
+                "speeds": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "standard",
+                      "fast",
+                      "ultrafast"
+                    ]
+                  }
+                },
+                "servedSpeed": {
+                  "type": "string",
+                  "enum": [
+                    "standard",
+                    "fast",
+                    "ultrafast"
+                  ]
+                },
+                "reasoning": {
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string",
+                    "enum": [
+                      "premium",
+                      "high",
+                      "medium",
+                      "low"
+                    ]
+                  },
+                  "additionalProperties": {
+                    "type": "object",
+                    "properties": {
+                      "chosen": {
+                        "type": "string",
+                        "enum": [
+                          "low",
+                          "medium",
+                          "high",
+                          "xhigh",
+                          "max"
+                        ]
+                      },
+                      "persistent": {
+                        "type": "boolean",
+                        "const": true
+                      },
+                      "effective": {
+                        "type": "object",
+                        "properties": {
+                          "level": {
+                            "type": "string",
+                            "enum": [
+                              "off",
+                              "minimal",
+                              "low",
+                              "medium",
+                              "high",
+                              "xhigh",
+                              "max",
+                              "default"
+                            ]
+                          },
+                          "lower": {
+                            "type": "string",
+                            "enum": [
+                              "quick",
+                              "capped"
+                            ]
+                          },
+                          "persistent": {
+                            "type": "boolean",
+                            "const": true
+                          }
+                        },
+                        "required": [
+                          "level"
+                        ]
+                      }
+                    }
+                  }
+                },
+                "isNew": {
+                  "type": "boolean"
+                },
+                "place": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                }
+              },
+              "required": [
+                "provider",
+                "providerLabel",
+                "id",
+                "label",
+                "slots"
+              ]
+            }
+          },
+          "byName": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "provider": {
+                  "type": "string"
+                },
+                "providerLabel": {
+                  "type": "string"
+                },
+                "id": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "slots": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "premium",
+                      "high",
+                      "medium",
+                      "low"
+                    ]
+                  }
+                },
+                "reasoningCapabilities": {
+                  "type": "object",
+                  "properties": {
+                    "levels": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "enum": [
+                          "low",
+                          "medium",
+                          "high",
+                          "xhigh",
+                          "max"
+                        ]
+                      }
+                    },
+                    "fixed": {
+                      "type": "string",
+                      "enum": [
+                        "off",
+                        "default"
+                      ]
+                    },
+                    "persistent": {
+                      "type": "boolean",
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "levels"
+                  ]
+                },
+                "speed": {
+                  "type": "string",
+                  "enum": [
+                    "standard",
+                    "fast",
+                    "ultrafast"
+                  ]
+                },
+                "speeds": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "standard",
+                      "fast",
+                      "ultrafast"
+                    ]
+                  }
+                },
+                "servedSpeed": {
+                  "type": "string",
+                  "enum": [
+                    "standard",
+                    "fast",
+                    "ultrafast"
+                  ]
+                },
+                "reasoning": {
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string",
+                    "enum": [
+                      "premium",
+                      "high",
+                      "medium",
+                      "low"
+                    ]
+                  },
+                  "additionalProperties": {
+                    "type": "object",
+                    "properties": {
+                      "chosen": {
+                        "type": "string",
+                        "enum": [
+                          "low",
+                          "medium",
+                          "high",
+                          "xhigh",
+                          "max"
+                        ]
+                      },
+                      "persistent": {
+                        "type": "boolean",
+                        "const": true
+                      },
+                      "effective": {
+                        "type": "object",
+                        "properties": {
+                          "level": {
+                            "type": "string",
+                            "enum": [
+                              "off",
+                              "minimal",
+                              "low",
+                              "medium",
+                              "high",
+                              "xhigh",
+                              "max",
+                              "default"
+                            ]
+                          },
+                          "lower": {
+                            "type": "string",
+                            "enum": [
+                              "quick",
+                              "capped"
+                            ]
+                          },
+                          "persistent": {
+                            "type": "boolean",
+                            "const": true
                           }
                         },
                         "required": [
@@ -76302,6 +76783,10 @@
                         "off",
                         "default"
                       ]
+                    },
+                    "persistent": {
+                      "type": "boolean",
+                      "const": true
                     }
                   },
                   "required": [
@@ -76359,6 +76844,10 @@
                           "max"
                         ]
                       },
+                      "persistent": {
+                        "type": "boolean",
+                        "const": true
+                      },
                       "effective": {
                         "type": "object",
                         "properties": {
@@ -76381,6 +76870,10 @@
                               "quick",
                               "capped"
                             ]
+                          },
+                          "persistent": {
+                            "type": "boolean",
+                            "const": true
                           }
                         },
                         "required": [
@@ -76460,6 +76953,10 @@
                         "off",
                         "default"
                       ]
+                    },
+                    "persistent": {
+                      "type": "boolean",
+                      "const": true
                     }
                   },
                   "required": [
@@ -76517,6 +77014,10 @@
                           "max"
                         ]
                       },
+                      "persistent": {
+                        "type": "boolean",
+                        "const": true
+                      },
                       "effective": {
                         "type": "object",
                         "properties": {
@@ -76539,6 +77040,10 @@
                               "quick",
                               "capped"
                             ]
+                          },
+                          "persistent": {
+                            "type": "boolean",
+                            "const": true
                           }
                         },
                         "required": [
@@ -100010,6 +100515,10 @@
                   "quick",
                   "capped"
                 ]
+              },
+              "persistent": {
+                "type": "boolean",
+                "const": true
               }
             },
             "required": [
@@ -164609,6 +165118,175 @@
         ]
       }
     },
+    "inf:work:persistent-note": {
+      "effect": "change",
+      "reach": "work",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "object",
+            "properties": {
+              "task": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,64}$"
+              },
+              "callId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "model": {
+                "type": "object",
+                "properties": {
+                  "provider": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "provider",
+                  "id"
+                ]
+              },
+              "selection": {
+                "type": "object",
+                "properties": {
+                  "sent": {
+                    "type": "string",
+                    "enum": [
+                      "persistent",
+                      "max"
+                    ]
+                  },
+                  "until": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "reason": {
+                    "type": "string",
+                    "maxLength": 500
+                  }
+                },
+                "required": [
+                  "sent"
+                ]
+              }
+            },
+            "required": [
+              "task",
+              "callId",
+              "model",
+              "selection"
+            ]
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "const": true
+          }
+        },
+        "required": [
+          "ok"
+        ]
+      }
+    },
+    "inf:work:persistent": {
+      "effect": "read",
+      "reach": "work",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "object",
+            "properties": {
+              "task": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]{1,64}$"
+              },
+              "callId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "model": {
+                "type": "object",
+                "properties": {
+                  "provider": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "provider",
+                  "id"
+                ]
+              }
+            },
+            "required": [
+              "task",
+              "callId",
+              "model"
+            ]
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "anyOf": [
+          {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "until": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "until"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "instead": {
+                    "type": "string",
+                    "maxLength": 500
+                  }
+                },
+                "required": [
+                  "instead"
+                ]
+              }
+            ]
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
     "inf:work:task-command-facts": {
       "effect": "read",
       "reach": "work",
@@ -172669,6 +173347,10 @@
                                             "quick",
                                             "capped"
                                           ]
+                                        },
+                                        "persistent": {
+                                          "type": "boolean",
+                                          "const": true
                                         }
                                       },
                                       "required": [
@@ -176014,6 +176696,11 @@
                             "minimum": 0,
                             "maximum": 9007199254740991
                           },
+                          "persistentUntil": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
                           "reasoningCapabilities": {
                             "type": "object",
                             "properties": {
@@ -176036,6 +176723,10 @@
                                   "off",
                                   "default"
                                 ]
+                              },
+                              "persistent": {
+                                "type": "boolean",
+                                "const": true
                               }
                             },
                             "required": [
@@ -198180,6 +198871,11 @@
                                   "minimum": 0,
                                   "maximum": 9007199254740991
                                 },
+                                "persistentUntil": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "maximum": 9007199254740991
+                                },
                                 "reasoningCapabilities": {
                                   "type": "object",
                                   "properties": {
@@ -198202,6 +198898,10 @@
                                         "off",
                                         "default"
                                       ]
+                                    },
+                                    "persistent": {
+                                      "type": "boolean",
+                                      "const": true
                                     }
                                   },
                                   "required": [
@@ -201000,6 +201700,11 @@
                                   "minimum": 0,
                                   "maximum": 9007199254740991
                                 },
+                                "persistentUntil": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "maximum": 9007199254740991
+                                },
                                 "reasoningCapabilities": {
                                   "type": "object",
                                   "properties": {
@@ -201022,6 +201727,10 @@
                                         "off",
                                         "default"
                                       ]
+                                    },
+                                    "persistent": {
+                                      "type": "boolean",
+                                      "const": true
                                     }
                                   },
                                   "required": [
@@ -201535,6 +202244,10 @@
                               "quick",
                               "capped"
                             ]
+                          },
+                          "persistent": {
+                            "type": "boolean",
+                            "const": true
                           }
                         },
                         "required": [
@@ -201870,6 +202583,9 @@
                       ]
                     },
                     "speed": {
+                      "type": "boolean"
+                    },
+                    "persistent": {
                       "type": "boolean"
                     },
                     "binding": {
@@ -202405,6 +203121,10 @@
                         "quick",
                         "capped"
                       ]
+                    },
+                    "persistent": {
+                      "type": "boolean",
+                      "const": true
                     }
                   },
                   "required": [
@@ -203689,6 +204409,10 @@
                         "quick",
                         "capped"
                       ]
+                    },
+                    "persistent": {
+                      "type": "boolean",
+                      "const": true
                     }
                   },
                   "required": [
@@ -207177,6 +207901,11 @@
                           "minimum": 0,
                           "maximum": 9007199254740991
                         },
+                        "persistentUntil": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
                         "reasoningCapabilities": {
                           "type": "object",
                           "properties": {
@@ -207199,6 +207928,10 @@
                                 "off",
                                 "default"
                               ]
+                            },
+                            "persistent": {
+                              "type": "boolean",
+                              "const": true
                             }
                           },
                           "required": [
