@@ -851,10 +851,10 @@ it("keeps the full authoring and handoff sources word for word", () => {
   // INF-16337 finding 1 (the captain's start: an instruction tweak only) also puts words to copy from a step or a reply in such a block.
   // INF-16652's approved plan (part cards-take-asked-form, the captain's free-always) lets any body bring style, canvas and script, frees motion
   // and lets the captain's asked form override core authoring guidance.
-  // INF-16998's approved plan tells a crewmate to mark a view's Before and After as one pair for the slider.
+  // INF-16998's approved plan tells a crewmate to mark a view's Before and After as one pair for the slider, under After on a merge card.
   const hash = (text: string) => createHash("sha256").update(text).digest("hex");
   expect(hash(CARD_AUTHORING)).toBe(
-    "29790f1eb6b701b50310a1e97387a5b7d527be765e4bdfe08b37e8eb7b81d448",
+    "0e8156358dbf1d1b3eec7099ff734ece9733ef90be7f1197e6467314ad685b8f",
   );
   // INF-416 piece H drops HANDOFF's restatement of reading the saved plan by key; the core still says it.
   // INF-976 widens the first mate's check before a start to filing, read off the built-on work.
