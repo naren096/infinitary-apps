@@ -1232,6 +1232,7 @@ export type PanelChangeSetting =
   | "decision-model"
   | "decision-use-off"
   | "device-fix-work"
+  | "device-hours"
   | "device-keep"
   | "device-rename"
   | "device-try-again"
