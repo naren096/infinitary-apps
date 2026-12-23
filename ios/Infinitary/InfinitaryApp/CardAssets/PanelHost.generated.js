@@ -30152,6 +30152,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `يقول سجل Infinitary الخاص بـ @${handle} إن هذه النسخة اجتازت مراجعة متأنية بالفعل. هل تراجعها بتأنٍّ مرة أخرى على أي حال؟`;
+      case "cs":
+        return `Podle vlastního záznamu Infinitary uživatele @${handle} už tato verze prošla pečlivým posouzením. Přesto ji znovu pečlivě posoudit?`;
       case "de":
         return `Laut dem eigenen Infinitary-Nachweis von @${handle} hat diese Version schon ein sorgfältiges Review bestanden. Trotzdem noch einmal sorgfältig prüfen?`;
       case "es":
@@ -30185,6 +30187,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `راجع مرة أخرى`;
+      case "cs":
+        return `Posoudit znovu`;
       case "de":
         return `Erneut prüfen`;
       case "es":
@@ -50059,6 +50063,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `طلب الدمج من @${handle}`;
+      case "cs":
+        return `Merge request uživatele @${handle}`;
       case "de":
         return `Merge Request von @${handle}`;
       case "es":
@@ -50093,6 +50099,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `طلب السحب من @${handle}`;
+      case "cs":
+        return `Pull request uživatele @${handle}`;
       case "de":
         return `Pull Request von @${handle}`;
       case "es":
@@ -50128,6 +50136,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `فتحه @${handle} على ${host}، ولم يفتحه أي من تسجيلات دخولك هناك.`;
+      case "cs":
+        return `Otevřeno uživatelem @${handle} na serveru ${host}, žádným z vašich přihlášení tam.`;
       case "de":
         return `@${handle} hat es auf ${host} geöffnet, keine deiner Anmeldungen dort.`;
       case "es":
@@ -256806,6 +256816,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `من سجل Infinitary الخاص بـ @${handle}؛ لم يضبط طاقمك هذه العناية.`;
+      case "cs":
+        return `Ze záznamu Infinitary uživatele @${handle}; tuto důkladnost nenastavila vaše posádka.`;
       case "de":
         return `Aus dem Infinitary-Nachweis von @${handle}; deine Crew hat diese Sorgfalt nicht gesetzt.`;
       case "es":
@@ -257517,6 +257529,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `يذكر سجل Infinitary الخاص بـ @${handle} النسخة ${version2}، لا ${offered}، النسخة المعروضة. يعرض التطبيق كلمات من وصف طلب السحب؛ ولا يستطيع تأكيدها.`;
+      case "cs":
+        return `Záznam Infinitary uživatele @${handle} uvádí verzi ${version2}, ne nabízenou verzi ${offered}. Aplikace zobrazuje slova z popisu pull requestu; ověřit je nemůže.`;
       case "de":
         return `Der Infinitary-Nachweis von @${handle} nennt ${version2}, nicht ${offered}, die angebotene Version. Die App zeigt Worte aus der Beschreibung des Pull Requests; bestätigen kann sie sie nicht.`;
       case "es":
@@ -257555,6 +257569,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `يقول سجل Infinitary الخاص بـ @${handle} عند ${version2} إن المراجعة اجتازت والتحقق المباشر ${verdict}، ${live} من ${total} مباشرة. يعرض التطبيق كلمات من وصف طلب السحب؛ ولا يستطيع تأكيدها.`;
+      case "cs":
+        return `Záznam Infinitary uživatele @${handle} u verze ${version2} uvádí: posouzení prošlo, ověření naživo ${verdict}, ${live} z ${total} naživo. Aplikace zobrazuje slova z popisu pull requestu; ověřit je nemůže.`;
       case "de":
         return `Der Infinitary-Nachweis von @${handle} bei ${version2} sagt: Review bestanden, Live-Prüfung ${verdict}, ${live} von ${total} live. Die App zeigt Worte aus der Beschreibung des Pull Requests; bestätigen kann sie sie nicht.`;
       case "es":
@@ -257588,6 +257604,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     switch (currentLanguage()) {
       case "ar":
         return `لا شيء مسجّل`;
+      case "cs":
+        return `nic nezaznamenáno`;
       case "de":
         return `keines erfasst`;
       case "es":

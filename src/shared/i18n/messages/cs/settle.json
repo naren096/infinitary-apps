@@ -16,6 +16,7 @@
   "settleApprovalWaitsOnSomeOwners": "čeká na {who} (vlastníci kódu: {owners})",
   "settleBranchOpenElsewhere": "větev, do které se slučuje, je otevřená v jiné složce – nejdřív v té složce přepněte na jinou větev",
   "settleCannotMerge": "Nelze sloučit: {problem}",
+  "settleCareAuthorRecordRest": "Ze záznamu Infinitary uživatele @{handle}; tuto důkladnost nenastavila vaše posádka.",
   "settleChangeDraft": "koncept · vaše kliknutí ho označí jako připravený",
   "settleChangeDraftAgain": "jeho pull request je znovu koncept",
   "settleChangeDraftUnanswered": "žádost o označení jako připravený zůstala bez odpovědi a pull request je stále veden jako koncept",
@@ -34,5 +35,8 @@
   "settleMergingAfterTurn": "Sloučí se, až jeho člen posádky dokončí, co právě dělá",
   "settleMergingChange": "Slučuje se {change}",
   "settleMergingChangeAfterTurn": "{change} se sloučí, až jeho člen posádky dokončí, co právě dělá",
-  "settleProjectAddressChanged": "Adresa projektu se změnila. Zobrazte novou kartu sloučení."
+  "settleProjectAddressChanged": "Adresa projektu se změnila. Zobrazte novou kartu sloučení.",
+  "settleReviewAuthorEarlierRest": "Záznam Infinitary uživatele @{handle} uvádí verzi {version}, ne nabízenou verzi {offered}. Aplikace zobrazuje slova z popisu pull requestu; ověřit je nemůže.",
+  "settleReviewAuthorRecordRest": "Záznam Infinitary uživatele @{handle} u verze {version} uvádí: posouzení prošlo, ověření naživo {verdict}, {live} z {total} naživo. Aplikace zobrazuje slova z popisu pull requestu; ověřit je nemůže.",
+  "settleReviewNoneRecorded": "nic nezaznamenáno"
 }
