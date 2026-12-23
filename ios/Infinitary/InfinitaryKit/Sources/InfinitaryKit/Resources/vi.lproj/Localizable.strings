@@ -742,6 +742,8 @@
 "cardBrowserUnansweredWorking" = "Không có phản hồi tại %1$@, và thủy thủ của nó đang làm việc. Trang sẽ hiện tại đây khi có phản hồi.";
 "cardBrowserWord" = "Trình duyệt";
 "cardCaptainStepsLead" = "Các bước chỉ bạn mới làm được";
+"cardCarefulConfirm" = "Bản ghi Infinitary của chính @%1$@ cho biết phiên bản này đã qua một đánh giá cẩn thận. Vẫn đánh giá cẩn thận lại chứ?";
+"cardCarefulConfirmYes" = "Đánh giá lại";
 "cardChat" = "Trò chuyện";
 "cardCheckChangedBody" = "Thủy thủ đã thay đổi việc bước kiểm tra này làm, dùng gì hoặc tốn bao nhiêu, nên tôi đã gỡ các nút của câu hỏi này. Thủy thủ sẽ hỏi lại về bước kiểm tra như hiện tại.";
 "cardCheckChangedTitle" = "Bước kiểm tra này đã thay đổi trước khi bạn trả lời";
@@ -1171,6 +1173,9 @@
 "cardStandingStripNote" = "Những thao tác ghi sau này thuộc phạm vi đó sẽ chạy mà không cần hỏi bạn. Hãy bảo thuyền phó nếu bạn muốn rút lại.";
 "cardStandingYes" = "Có, và đặt làm chỉ dẫn cố định";
 "cardTabStripLabel" = "Thẻ tác vụ";
+"cardTheirMergeRequest" = "Merge request của @%1$@";
+"cardTheirPullRequest" = "Pull request của @%1$@";
+"cardTheirRest" = "@%1$@ đã mở trên %2$@, không phải tài khoản đăng nhập nào của bạn ở đó.";
 "cardThreadAddFiles" = "Thêm tệp vào phản hồi này";
 "cardThreadCard" = "thẻ";
 "cardThreadCardUpdated" = "đã cập nhật";
@@ -7647,6 +7652,7 @@
 "settleApprovalWaitsOnSomeOwners" = "đang chờ %2$@ (chủ sở hữu mã: %1$@)";
 "settleBranchOpenElsewhere" = "nhánh đích đang mở ở một thư mục khác - hãy chuyển thư mục đó sang nhánh khác trước";
 "settleCannotMerge" = "Không thể gộp: %1$@";
+"settleCareAuthorRecordRest" = "Lấy từ bản ghi Infinitary của @%1$@; đội của bạn không đặt mức cẩn thận này.";
 "settleChangeDraft" = "nháp · nhấn sẽ đánh dấu sẵn sàng";
 "settleChangeDraftAgain" = "pull request lại đang ở trạng thái nháp";
 "settleChangeDraftUnanswered" = "yêu cầu đánh dấu sẵn sàng không nhận được phản hồi và pull request vẫn đang ở trạng thái nháp";
@@ -7666,6 +7672,9 @@
 "settleMergingChange" = "Đang gộp %1$@";
 "settleMergingChangeAfterTurn" = "Sẽ gộp %1$@ ngay khi thủy thủ hoàn tất việc đang làm";
 "settleProjectAddressChanged" = "Địa chỉ dự án đã thay đổi. Hãy hiển thị một thẻ gộp mới.";
+"settleReviewAuthorEarlierRest" = "Bản ghi Infinitary của @%1$@ ghi %3$@, không phải %2$@, phiên bản đang đề xuất. Ứng dụng hiển thị chữ từ phần mô tả của pull request; nó không thể xác nhận chúng.";
+"settleReviewAuthorRecordRest" = "Bản ghi Infinitary của @%1$@ tại %5$@ cho biết đánh giá đã qua và kiểm chứng trực tiếp %4$@, %2$@ trên %3$@ trực tiếp. Ứng dụng hiển thị chữ từ phần mô tả của pull request; nó không thể xác nhận chúng.";
+"settleReviewNoneRecorded" = "chưa có ghi nhận";
 "shareAddYourName" = "Thêm tên của bạn";
 "shareAuthorNote" = "%1$@ (người chia sẻ thẻ này)";
 "shareCancel" = "Hủy";

@@ -16,6 +16,7 @@
   "settleApprovalWaitsOnSomeOwners": "espera a {who} (propietarios del código: {owners})",
   "settleBranchOpenElsewhere": "la rama en la que se fusiona está abierta en otra carpeta: cambia esa carpeta a otra rama primero",
   "settleCannotMerge": "No se puede fusionar: {problem}",
+  "settleCareAuthorRecordRest": "Del registro de Infinitary de @{handle}; tu tripulación no fijó este cuidado.",
   "settleChangeDraft": "borrador · tu clic lo marca como listo",
   "settleChangeDraftAgain": "su solicitud de incorporación de cambios vuelve a ser un borrador",
   "settleChangeDraftUnanswered": "la solicitud para marcarlo como listo no recibió respuesta y sigue siendo un borrador",
@@ -34,5 +35,8 @@
   "settleMergingAfterTurn": "Fusionando cuando su tripulante termine lo que está haciendo",
   "settleMergingChange": "Fusionando {change}",
   "settleMergingChangeAfterTurn": "Fusionando {change} cuando su tripulante termine lo que está haciendo",
-  "settleProjectAddressChanged": "La dirección del proyecto cambió. Muestra una nueva tarjeta de fusión."
+  "settleProjectAddressChanged": "La dirección del proyecto cambió. Muestra una nueva tarjeta de fusión.",
+  "settleReviewAuthorEarlierRest": "El registro de Infinitary de @{handle} nombra {version}, no {offered}, la versión ofrecida. La aplicación muestra palabras de la descripción de la solicitud; no puede confirmarlas.",
+  "settleReviewAuthorRecordRest": "El registro de Infinitary de @{handle} en {version} dice que la revisión se superó y la validación en vivo dio {verdict}, {live} de {total} en vivo. La aplicación muestra palabras de la descripción de la solicitud; no puede confirmarlas.",
+  "settleReviewNoneRecorded": "ninguna registrada"
 }

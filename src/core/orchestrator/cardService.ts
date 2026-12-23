@@ -651,10 +651,12 @@ export class CardService {
           : false,
       };
       const about = this.askedAbout(shown, asked);
+      const theirs = this.host.theirMark?.(shown);
       return {
         ...shown,
         ...(about ? { asked: about } : {}),
         ...cardHostMarks(this.host.tasks, shown),
+        ...(theirs ? { theirs } : {}),
       };
     });
   }
