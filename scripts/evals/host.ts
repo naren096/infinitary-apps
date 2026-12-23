@@ -50,6 +50,8 @@ import { CardStore } from "../../src/core/storage/cardStore.ts";
 import { openInMemoryDatabase } from "../../src/core/storage/db.ts";
 import { InboxStore } from "../../src/core/storage/inboxStore.ts";
 import { ScheduleStore } from "../../src/core/storage/scheduleStore.ts";
+import { Scheduler } from "../../src/core/orchestrator/scheduler.ts";
+import { Runbooks } from "../../src/core/runbooks/runbooks.ts";
 import { SettingsStore } from "../../src/core/storage/settingsStore.ts";
 import { UsageStore } from "../../src/core/storage/usageStore.ts";
 import {
@@ -66,7 +68,12 @@ import { TaskTimeline } from "../../src/core/tasks/taskTimeline.ts";
 import { APP_GIT_IDENTITY, git } from "../../src/core/workspace/git.ts";
 import { RepoRegistry } from "../../src/core/workspace/repoRegistry.ts";
 import { WorkspaceService } from "../../src/core/workspace/workspaceService.ts";
-import { isolatedWorkspace, unplayedProgram, wireIsolatedHost } from "../replay/isolatedHost.ts";
+import {
+  BUNDLED_RUNBOOKS,
+  isolatedWorkspace,
+  unplayedProgram,
+  wireIsolatedHost,
+} from "../replay/isolatedHost.ts";
 import type { ApprovalCase, EvalRun } from "./approvalHandoff.ts";
 import { SERVED_FOLDERS, type ShellFiles } from "./shellFiles.ts";
 import { armSwitch, toolArm } from "./toolArm.ts";
@@ -319,7 +326,7 @@ export async function approvalHost(
       status: "ready",
       createdAt: Date.now(),
     });
-    cards.resolve(id, card.chose);
+    cards.resolve(id, card.chose, card.answers);
   }
   for (const card of test.crewCards ?? []) {
     const id = crewmateCardId(ids.BUILD!, card.id);
@@ -419,6 +426,19 @@ export async function approvalHost(
   // real switch is on for every runtime, and the shell a crewmate is granted keeps its home view.
   const arm = toolArm();
   let appHome: ((command: string) => Record<string, unknown> | Promise<Record<string, unknown>>) | undefined;
+  const schedules = new ScheduleStore(db);
+  // A case that serves the schedule tools keeps the app's own scheduler over the disposable
+  // schedules, bringing the rules of the bundled runbooks the case switched on.
+  const scheduleBooks = test.scheduler ? new Runbooks(BUNDLED_RUNBOOKS, settings) : undefined;
+  const scheduler = scheduleBooks
+    ? new Scheduler({
+        store: schedules,
+        inbox,
+        notify: (wake, origin) => host.firstmate.notifyOp(wake, origin),
+        broadcastEvent: () => {},
+        runbookRules: () => scheduleBooks.rules(),
+      })
+    : undefined;
   const host = wireIsolatedHost(
     {
       sessions: { pi: crewFactory },
@@ -503,6 +523,7 @@ export async function approvalHost(
       ...(knowledge ? { knowledge } : {}),
       seats: { pi: seatFactory },
       coalesceMs: 0,
+      ...(scheduler ? { scheduler } : {}),
     },
   );
   const appActions = test.appActions ?? [];
@@ -708,6 +729,7 @@ export async function approvalHost(
           "close_card",
           ...(test.openWork ? ["open_work"] : []),
           ...(test.moveTask ? ["move_task"] : []),
+          ...(scheduler ? ["schedule_prompt", "cancel_schedule"] : []),
           ...(knowledge ? ["knowledge"] : []),
           ...(knowledge || appActions.length ? ["app_change"] : []),
           // Served as in the app, so the first mate can read its guides; a read or
@@ -1082,7 +1104,9 @@ export async function approvalHost(
     /** Each input the production seat was served, in order, for a module that serves a later turn. */
     served,
     /** The disposable schedules, usage ledger, inbox and first mate, for a module that drives the host's own stores. */
-    schedules: new ScheduleStore(db),
+    schedules,
+    /** The app's scheduler over those schedules, when the case asked for one. */
+    scheduler,
     usage: new UsageStore(db),
     inbox,
     firstmate: host.firstmate,
