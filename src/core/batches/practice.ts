@@ -16,6 +16,7 @@ import {
   readable,
   versionsClash,
 } from "./combine";
+import { readingApprovals } from "./heldAnswers";
 import {
   carried,
   declarationsOf,
@@ -87,6 +88,7 @@ export type PracticeOwner = {
     | "merged"
     | "mergedBase"
     | "now"
+    | "readApprovals"
     | "rebuild"
     | "taskNote"
     | "unmergedBase"
@@ -168,11 +170,13 @@ export class BatchPractice {
       repo.path,
       repo.origin,
       earlyRunOf(record)?.head ?? null,
-      stackPracticeKey(
-        record,
-        (child, parent) => this.host.options.stackReplay?.(repo, child, parent),
-        (c) => !this.host.approved || this.host.approved(c.taskId, c.head, repo) === true,
-        (taskId) => this.host.options.merged?.(taskId),
+      readingApprovals(this.host.options, () =>
+        stackPracticeKey(
+          record,
+          (child, parent) => this.host.options.stackReplay?.(repo, child, parent),
+          (c) => !this.host.approved || this.host.approved(c.taskId, c.head, repo) === true,
+          (taskId) => this.host.options.merged?.(taskId),
+        ),
       ),
     ]);
   }
