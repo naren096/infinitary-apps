@@ -6,7 +6,15 @@ import { scratchDir } from "../helpers/scratchDirs";
 import { launchApp } from "./launch";
 import { resizeWindow } from "./layout";
 import { heroShot, regionShot } from "./pictures";
-import { expandDock, keySummary, pressRow, recordCard, restOnTaskKey, taskKeyLinks } from "./rails";
+import {
+  expandDock,
+  keySummary,
+  openGroup,
+  pressRow,
+  recordCard,
+  restOnTaskKey,
+  taskKeyLinks,
+} from "./rails";
 
 const LANGS = [
   "en",
@@ -116,12 +124,20 @@ test("pictures of the task fact labels in every language", async ({}, testInfo) 
       );
       await read("coming", lang);
       if (COMING_PICTURED.has(lang)) await regionShot(finished, join(out, `coming-${lang}.png`));
+      await openGroup(page, "backlog");
       await pressRow(page, keys.print);
       await expect(recordCard(page)).toHaveAttribute("data-task-record", "print");
-      await restOnTaskKey(
-        page,
-        taskKeyLinks(recordCard(page).locator('[data-record-fact="blocked-by"]')).first(),
-      );
+      const rest = async () => {
+        await page.mouse.move(850, 20);
+        await restOnTaskKey(
+          page,
+          taskKeyLinks(recordCard(page).locator('[data-record-fact="blocked-by"]')).first(),
+        );
+        await expect(
+          keySummary(page).locator('[data-crew-summary] [data-task-fact="plan"]'),
+        ).toBeVisible();
+      };
+      await rest();
       const summary = keySummary(page).locator("[data-crew-summary]");
       await expect(summary.locator('[data-task-fact="plan"]')).toBeVisible();
       await read("summary", lang);
@@ -131,6 +147,7 @@ test("pictures of the task fact labels in every language", async ({}, testInfo) 
           region: summary,
           name: "desktop-fact-labels-whole",
           dir: out,
+          ready: rest,
         });
     }
   } finally {
