@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import type { Parts } from "../turnParts";
 import { contractChange } from "./contractChanges";
 
 /**
@@ -20,34 +21,88 @@ export function answerDigest(valueText: string): string {
   return createHash("sha256").update(valueText).digest("base64url");
 }
 
-type Outcome = { ok: true; value: unknown } | { ok: false; error: string };
+export type Outcome = { ok: true; value: unknown } | { ok: false; error: string };
+
+/** How many of a list's items are written between two rests. */
+const JSON_BATCH = 50;
+
+const plain = (value: unknown): value is Record<string, unknown> =>
+  typeof value === "object" &&
+  value !== null &&
+  Object.getPrototypeOf(value) === Object.prototype &&
+  !("toJSON" in value);
 
 /**
- * The result frame's text the home sends for request `id`, and the length in
- * bytes of the whole answer, which the home's reload weights read whatever
- * crosses. It is the bare `held` frame only when the request named `held`, the
- * answer has a value, and that value's digest is `held`; otherwise it is the
- * whole answer.
+ * `JSON.stringify(value)` in pieces, resting between them: a piece per field
+ * of the answer, and per batch of a field that is a long list. Joined, they
+ * are that text exactly, which both sides digest; none is what JSON writes
+ * nothing for. A field's name and an object it holds are never parted, so a
+ * mark `carriesTerminalStep` looks for lies whole in one piece.
  */
-export function resultText(
-  id: string | number,
-  outcome: Outcome,
-  held: string | undefined,
-): { text: string; wholeBytes: number } {
-  if (held === undefined || !outcome.ok) {
-    const text = JSON.stringify({ t: "result", id, ...outcome });
-    return { text, wholeBytes: Buffer.byteLength(text) };
+export function* jsonPieces(value: unknown): Parts<string[]> {
+  if (!plain(value)) {
+    const text = JSON.stringify(value) as string | undefined;
+    return text === undefined ? [] : [text];
   }
-  const valueText = JSON.stringify(outcome.value) as string | undefined;
-  // The whole frame is built around the value's text, so a changed answer is written once.
-  const wholeText =
-    valueText === undefined
-      ? JSON.stringify({ t: "result", id, ok: true })
-      : `{"t":"result","id":${JSON.stringify(id)},"ok":true,"value":${valueText}}`;
-  const wholeBytes = Buffer.byteLength(wholeText);
-  if (valueText === undefined || answerDigest(valueText) !== held)
-    return { text: wholeText, wholeBytes };
-  return { text: JSON.stringify({ t: "result", id, ok: true, held: true }), wholeBytes };
+  const pieces: string[] = [];
+  let lead = "{";
+  for (const [field, held] of Object.entries(value)) {
+    const name = `${lead}${JSON.stringify(field)}:`;
+    if (Array.isArray(held) && held.length > JSON_BATCH) {
+      for (let at = 0; at < held.length; at += JSON_BATCH) {
+        const items = JSON.stringify(held.slice(at, at + JSON_BATCH)).slice(1, -1);
+        pieces.push(`${at === 0 ? `${name}[` : ","}${items}`);
+        yield;
+      }
+      pieces.push("]");
+    } else {
+      const text = JSON.stringify(held) as string | undefined;
+      if (text === undefined) continue;
+      pieces.push(name + text);
+      yield;
+    }
+    lead = ",";
+  }
+  pieces.push(lead === "{" ? "{}" : "}");
+  return pieces;
+}
+
+/**
+ * The result frame's text the home sends for request `id` that answered with
+ * the value written in `pieces` (`jsonPieces`), and the length in bytes of
+ * the whole answer, which the home's reload weights read whatever crosses. It
+ * is the bare `held` frame only when the request named `held`, the answer has
+ * a value, and that value's digest is `held`; otherwise it is the whole answer.
+ */
+export function* resultParts(
+  id: string | number,
+  pieces: readonly string[],
+  held: string | undefined,
+): Parts<{ text: string; wholeBytes: number }> {
+  if (pieces.length === 0) return bareFrame({ t: "result", id, ok: true });
+  // The whole frame is built around the value's text, so an answer is written once.
+  const head = `{"t":"result","id":${JSON.stringify(id)},"ok":true,"value":`;
+  let wholeBytes = Buffer.byteLength(head) + 1;
+  // `answerDigest`, a piece at a time.
+  const digest = held === undefined ? undefined : createHash("sha256");
+  for (const piece of pieces) {
+    wholeBytes += Buffer.byteLength(piece);
+    digest?.update(piece);
+    yield;
+  }
+  if (digest && digest.digest("base64url") === held)
+    return { text: JSON.stringify({ t: "result", id, ok: true, held: true }), wholeBytes };
+  return { text: `${head}${pieces.join("")}}`, wholeBytes };
+}
+
+/** The frame that says why request `id` was refused. */
+export function refusalText(id: string | number, error: string) {
+  return bareFrame({ t: "result", id, ok: false, error });
+}
+
+function bareFrame(frame: object): { text: string; wholeBytes: number } {
+  const text = JSON.stringify(frame);
+  return { text, wholeBytes: Buffer.byteLength(text) };
 }
 
 /**
