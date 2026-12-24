@@ -8,6 +8,7 @@ import type {
 } from "@shared/usage";
 import type { UsageWrapped, UsageWrappedQuery } from "@shared/usageWrapped";
 import type { PlacedWorkAnswer, PlacedWorkRead } from "../routing/placedWork";
+import type { CardSearchSlice, CardSearchSliceAnswer } from "../storage/cardSearch";
 import type { RecentFamilies } from "../storage/costLimitStore";
 import type { WarmableTable } from "../storage/queryIndexes";
 import type { SavedWorkPage } from "../storage/savedWork";
@@ -38,6 +39,7 @@ export type WindowUsageInput = { since: number; until: number; taskIds?: string[
 export type RecordRead =
   | { kind: "tasks"; input: TaskSelectionInput }
   | { kind: "closed"; input: ClosedTaskSearchInput }
+  | { kind: "cards"; input: CardSearchSlice }
   | { kind: "placed"; input: PlacedWorkRead }
   | { kind: "usageSummary"; input: { query: UsageQuery; now: number } }
   | { kind: "usageTasks"; input: { query: UsageTasksQuery; now: number } }
@@ -50,6 +52,7 @@ export type RecordRead =
 export type RecordAnswer =
   | TaskSelection
   | ClosedTaskSearch
+  | CardSearchSliceAnswer
   | PlacedWorkAnswer
   | UsageSummary
   | UsageTasks
