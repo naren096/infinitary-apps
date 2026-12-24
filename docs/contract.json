@@ -4199,6 +4199,10 @@
                       "admitted": {
                         "type": "number"
                       },
+                      "rebuilt": {
+                        "type": "boolean",
+                        "const": true
+                      },
                       "number": {
                         "type": "integer",
                         "exclusiveMinimum": 0,
@@ -4375,6 +4379,10 @@
                           },
                           "admitted": {
                             "type": "number"
+                          },
+                          "rebuilt": {
+                            "type": "boolean",
+                            "const": true
                           },
                           "number": {
                             "type": "integer",
@@ -4649,6 +4657,10 @@
                                   "admitted": {
                                     "type": "number"
                                   },
+                                  "rebuilt": {
+                                    "type": "boolean",
+                                    "const": true
+                                  },
                                   "number": {
                                     "type": "integer",
                                     "exclusiveMinimum": 0,
@@ -4919,6 +4931,10 @@
                               },
                               "admitted": {
                                 "type": "number"
+                              },
+                              "rebuilt": {
+                                "type": "boolean",
+                                "const": true
                               },
                               "number": {
                                 "type": "integer",
@@ -5286,6 +5302,10 @@
                           "admitted": {
                             "type": "number"
                           },
+                          "rebuilt": {
+                            "type": "boolean",
+                            "const": true
+                          },
                           "number": {
                             "type": "integer",
                             "exclusiveMinimum": 0,
@@ -5559,6 +5579,10 @@
                                     },
                                     "admitted": {
                                       "type": "number"
+                                    },
+                                    "rebuilt": {
+                                      "type": "boolean",
+                                      "const": true
                                     },
                                     "number": {
                                       "type": "integer",
@@ -6023,6 +6047,12 @@
                       "practice": {
                         "type": "boolean",
                         "const": true
+                      },
+                      "settles": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
                       },
                       "retired": {
                         "type": "boolean",
@@ -6800,6 +6830,10 @@
                         "admitted": {
                           "type": "number"
                         },
+                        "rebuilt": {
+                          "type": "boolean",
+                          "const": true
+                        },
                         "number": {
                           "type": "integer",
                           "exclusiveMinimum": 0,
@@ -6976,6 +7010,10 @@
                             },
                             "admitted": {
                               "type": "number"
+                            },
+                            "rebuilt": {
+                              "type": "boolean",
+                              "const": true
                             },
                             "number": {
                               "type": "integer",
@@ -7250,6 +7288,10 @@
                                     "admitted": {
                                       "type": "number"
                                     },
+                                    "rebuilt": {
+                                      "type": "boolean",
+                                      "const": true
+                                    },
                                     "number": {
                                       "type": "integer",
                                       "exclusiveMinimum": 0,
@@ -7520,6 +7562,10 @@
                                 },
                                 "admitted": {
                                   "type": "number"
+                                },
+                                "rebuilt": {
+                                  "type": "boolean",
+                                  "const": true
                                 },
                                 "number": {
                                   "type": "integer",
@@ -7887,6 +7933,10 @@
                             "admitted": {
                               "type": "number"
                             },
+                            "rebuilt": {
+                              "type": "boolean",
+                              "const": true
+                            },
                             "number": {
                               "type": "integer",
                               "exclusiveMinimum": 0,
@@ -8160,6 +8210,10 @@
                                       },
                                       "admitted": {
                                         "type": "number"
+                                      },
+                                      "rebuilt": {
+                                        "type": "boolean",
+                                        "const": true
                                       },
                                       "number": {
                                         "type": "integer",
@@ -8624,6 +8678,12 @@
                         "practice": {
                           "type": "boolean",
                           "const": true
+                        },
+                        "settles": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
                         },
                         "retired": {
                           "type": "boolean",
@@ -9768,6 +9828,10 @@
                     "admitted": {
                       "type": "number"
                     },
+                    "rebuilt": {
+                      "type": "boolean",
+                      "const": true
+                    },
                     "number": {
                       "type": "integer",
                       "exclusiveMinimum": 0,
@@ -9944,6 +10008,10 @@
                         },
                         "admitted": {
                           "type": "number"
+                        },
+                        "rebuilt": {
+                          "type": "boolean",
+                          "const": true
                         },
                         "number": {
                           "type": "integer",
@@ -10218,6 +10286,10 @@
                                 "admitted": {
                                   "type": "number"
                                 },
+                                "rebuilt": {
+                                  "type": "boolean",
+                                  "const": true
+                                },
                                 "number": {
                                   "type": "integer",
                                   "exclusiveMinimum": 0,
@@ -10488,6 +10560,10 @@
                             },
                             "admitted": {
                               "type": "number"
+                            },
+                            "rebuilt": {
+                              "type": "boolean",
+                              "const": true
                             },
                             "number": {
                               "type": "integer",
@@ -10855,6 +10931,10 @@
                         "admitted": {
                           "type": "number"
                         },
+                        "rebuilt": {
+                          "type": "boolean",
+                          "const": true
+                        },
                         "number": {
                           "type": "integer",
                           "exclusiveMinimum": 0,
@@ -11128,6 +11208,10 @@
                                   },
                                   "admitted": {
                                     "type": "number"
+                                  },
+                                  "rebuilt": {
+                                    "type": "boolean",
+                                    "const": true
                                   },
                                   "number": {
                                     "type": "integer",
@@ -11592,6 +11676,12 @@
                     "practice": {
                       "type": "boolean",
                       "const": true
+                    },
+                    "settles": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
                     },
                     "retired": {
                       "type": "boolean",
@@ -12242,6 +12332,10 @@
                     "admitted": {
                       "type": "number"
                     },
+                    "rebuilt": {
+                      "type": "boolean",
+                      "const": true
+                    },
                     "number": {
                       "type": "integer",
                       "exclusiveMinimum": 0,
@@ -12418,6 +12512,10 @@
                         },
                         "admitted": {
                           "type": "number"
+                        },
+                        "rebuilt": {
+                          "type": "boolean",
+                          "const": true
                         },
                         "number": {
                           "type": "integer",
@@ -12692,6 +12790,10 @@
                                 "admitted": {
                                   "type": "number"
                                 },
+                                "rebuilt": {
+                                  "type": "boolean",
+                                  "const": true
+                                },
                                 "number": {
                                   "type": "integer",
                                   "exclusiveMinimum": 0,
@@ -12962,6 +13064,10 @@
                             },
                             "admitted": {
                               "type": "number"
+                            },
+                            "rebuilt": {
+                              "type": "boolean",
+                              "const": true
                             },
                             "number": {
                               "type": "integer",
@@ -13329,6 +13435,10 @@
                         "admitted": {
                           "type": "number"
                         },
+                        "rebuilt": {
+                          "type": "boolean",
+                          "const": true
+                        },
                         "number": {
                           "type": "integer",
                           "exclusiveMinimum": 0,
@@ -13602,6 +13712,10 @@
                                   },
                                   "admitted": {
                                     "type": "number"
+                                  },
+                                  "rebuilt": {
+                                    "type": "boolean",
+                                    "const": true
                                   },
                                   "number": {
                                     "type": "integer",
@@ -14066,6 +14180,12 @@
                     "practice": {
                       "type": "boolean",
                       "const": true
+                    },
+                    "settles": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
                     },
                     "retired": {
                       "type": "boolean",
@@ -26089,6 +26209,10 @@
                     "admitted": {
                       "type": "number"
                     },
+                    "rebuilt": {
+                      "type": "boolean",
+                      "const": true
+                    },
                     "number": {
                       "type": "integer",
                       "exclusiveMinimum": 0,
@@ -26265,6 +26389,10 @@
                         },
                         "admitted": {
                           "type": "number"
+                        },
+                        "rebuilt": {
+                          "type": "boolean",
+                          "const": true
                         },
                         "number": {
                           "type": "integer",
@@ -26539,6 +26667,10 @@
                                 "admitted": {
                                   "type": "number"
                                 },
+                                "rebuilt": {
+                                  "type": "boolean",
+                                  "const": true
+                                },
                                 "number": {
                                   "type": "integer",
                                   "exclusiveMinimum": 0,
@@ -26809,6 +26941,10 @@
                             },
                             "admitted": {
                               "type": "number"
+                            },
+                            "rebuilt": {
+                              "type": "boolean",
+                              "const": true
                             },
                             "number": {
                               "type": "integer",
@@ -27176,6 +27312,10 @@
                         "admitted": {
                           "type": "number"
                         },
+                        "rebuilt": {
+                          "type": "boolean",
+                          "const": true
+                        },
                         "number": {
                           "type": "integer",
                           "exclusiveMinimum": 0,
@@ -27449,6 +27589,10 @@
                                   },
                                   "admitted": {
                                     "type": "number"
+                                  },
+                                  "rebuilt": {
+                                    "type": "boolean",
+                                    "const": true
                                   },
                                   "number": {
                                     "type": "integer",
@@ -27913,6 +28057,12 @@
                     "practice": {
                       "type": "boolean",
                       "const": true
+                    },
+                    "settles": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
                     },
                     "retired": {
                       "type": "boolean",
