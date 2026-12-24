@@ -528,6 +528,11 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       "the oldest passes drop so the file on disk stays small; the newest day is kept",
     ),
   },
+  "src/core/freeze/freezeTally.ts": {
+    SAMPLED_STALLS_MAX: physical(
+      "the shortest sampled stalls drop so the tally on disk stays small; the unfinished and longest are kept, and the record keeps each one's line",
+    ),
+  },
   "src/core/freeze/memoryRecorder.ts": {
     MEMORY_RECORD_MAX_LINES: physical(
       "the oldest readings drop so the file on disk stays small; the newest week is kept",
