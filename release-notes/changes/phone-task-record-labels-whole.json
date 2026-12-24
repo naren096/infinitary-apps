@@ -1,0 +1,21 @@
+{
+  "entries": [
+    {
+      "id": "phone-task-record-labels-whole",
+      "kind": "fix",
+      "area": "devices",
+      "title": "A task's record on the iPhone and iPad shows its row labels whole in every language",
+      "body": "On the iPhone and iPad, the labels down the side of a task's record, such as Goal, Waits on and Progress, now each show whole on one line in every language, and so do the ones under More. Every value beside them starts at one edge. At a very large text size, a label with no room ends in an ellipsis. Before, a longer label broke onto a second line, often inside the word, such as FORTSCHRITT in German.",
+      "picture": {
+        "dark": "phone-task-record-labels-whole-dark.webp",
+        "light": "phone-task-record-labels-whole-light.webp",
+        "alt": "TO WRITE FROM THE PICTURE"
+      },
+      "noDocsSite": "The docs site does not describe how the phones lay out a task's record; only the width of its labels changes.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}
