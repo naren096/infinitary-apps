@@ -162,6 +162,7 @@ extension EnvironmentValues {
     /// One reading of the Panels column's scroller: `inset` is its top inset, which the bar's leaving changes, so a
     /// reading whose inset moved starts a new run rather than counting the layout's move as travel.
     func panelsScrolled(offset: Double, travel: Double, inset: Double) {
+        defer { NSLog("PBAR scrolled offset %.1f travel %.1f inset %.1f lift %.1f overflow %.1f readable %d hidden %d held %d pins %@", offset, travel, inset, panelsLift, panelsOverflow, panelsReadable ? 1 : 0, panelsRule.hidden ? 1 : 0, panelsRule.barHeld ? 1 : 0, String(describing: panelsRule.pins)) }
         guard panelsReadable else { return }
         if panelsInset != inset { panelsInset = inset; panelsRule.rebase() }
         if !panelsRule.hidden { panelsOverflow = travel }
@@ -188,10 +189,12 @@ extension EnvironmentValues {
         else if !panelsBarHidden { panelsRestTop = max(panelsRestTop, top) }
         panelsWidth = width; panelsTop = top; panelsWindowTop = windowTop
         panelsRested()
+        NSLog("PBAR top %.1f width %.1f window %.1f rest %.1f lift %.1f", top, width, windowTop, panelsRestTop, panelsLift)
     }
     /// A new drag began. With the bar in place, the inset now is the one at rest: a line under the bar may have left while
     /// it was aside. An animation's completion cannot say so, since the navigation bar's return is not one of SwiftUI's.
     func panelsDragBegan() {
+        NSLog("PBAR drag began, hidden %d", panelsBarHidden ? 1 : 0)
         guard !panelsBarHidden else { return }
         panelsRestTop = panelsTop
         panelsRested()
@@ -202,8 +205,10 @@ extension EnvironmentValues {
         if room != panelsBarRoom { panelsBarRoom = room }
     }
 
-    func panelsChrome(_ change: (inout PhoneChrome) -> Void) {
+    func panelsChrome(line: Int = #line, _ change: (inout PhoneChrome) -> Void) {
+        let was = panelsRule.hidden
         change(&panelsRule)
+        if was != panelsRule.hidden || line > 300 { NSLog("PBAR chrome from line %d: hidden %d to %d", line, was ? 1 : 0, panelsRule.hidden ? 1 : 0) }
         let hidden = panelsReadable && panelsRule.barHidden
         guard hidden != panelsBarHidden else { return }
         withAnimation(chromeAnimation(hiding: hidden)) { panelsBarHidden = hidden }

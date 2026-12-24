@@ -271,6 +271,19 @@ extension PhoneJourney {
         let column = app.descendants(matching: .any).matching(identifier: "panels-list").firstMatch
         waitForSteadyTarget(column)
         picture("panels-reading 1 at rest")
+        // Probe: the same drag from the margin, and from over the pages, each followed by its way back.
+        for (x, y) in [(CGFloat(8), app.frame.midY), (app.frame.midX, app.frame.midY), (8, app.frame.height * 0.75)] {
+            for travel in [CGFloat(-110), 50, 200] {
+                let before = title.frame.minY
+                let start = app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: x, dy: travel > 0 ? 250 : y))
+                start.press(forDuration: 0.1, thenDragTo: start.withOffset(CGVector(dx: 0, dy: travel)),
+                            withVelocity: XCUIGestureVelocity(rawValue: 150), thenHoldForDuration: 0.6)
+                waitForSteadyTarget(column)
+                print("PBAR drag x \(x) y \(y) travel \(travel): title \(before) to \(title.frame.minY), tabs \(tabs.exists)")
+                picture("probe x\(Int(x)) y\(Int(y)) travel \(Int(travel))")
+            }
+        }
+        XCTFail("PBAR probe done")
         for (travel, barShows, name) in [(CGFloat(-110), false, "2 the bar aside"), (50, true, "3 the bar back")] {
             let before = title.frame.minY
             // In the column's margin, beside the pages.
