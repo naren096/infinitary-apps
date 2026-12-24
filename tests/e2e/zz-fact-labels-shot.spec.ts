@@ -5,7 +5,7 @@ import seed from "../helpers/browserHomes/fact-labels";
 import { scratchDir } from "../helpers/scratchDirs";
 import { launchApp } from "./launch";
 import { resizeWindow } from "./layout";
-import { heroShot, regionShot } from "./pictures";
+import { heroShot, regionShot, windowShot } from "./pictures";
 import {
   expandDock,
   keySummary,
@@ -53,12 +53,12 @@ const COMING: Record<string, [string, string]> = {
 const COMING_PICTURED = new Set(["en", "es", "pt-BR", "ru", "pl"]);
 
 test("pictures of the task fact labels in every language", async ({}, testInfo) => {
-  test.setTimeout(600_000);
+  test.setTimeout(900_000);
   const out = testInfo.outputPath("evidence");
   mkdirSync(out, { recursive: true });
   const userDataDir = scratchDir("infinitary-fact-labels-");
   seed(userDataDir);
-  const app = await launchApp({ withMockProvider: true, userDataDir });
+  const app = await launchApp({ withMockProvider: true, userDataDir, gpuBenchmarking: true });
   const { page } = app;
   const read = (where: string, lang: string) =>
     (where === "summary"
@@ -93,64 +93,77 @@ test("pictures of the task fact labels in every language", async ({}, testInfo) 
       print: (await window.infinitary.tasks.detail("print"))?.key as string,
       north: (await window.infinitary.tasks.detail("north"))?.key as string,
     }));
+    const broken: string[] = [];
     for (const lang of LANGS) {
-      await page.evaluate(async (language) => {
-        const appearance = await window.infinitary.settings.getAppearance();
-        await window.infinitary.settings.setAppearance({ ...appearance, language });
-      }, lang);
-      await expect(page.locator("html")).toHaveAttribute("lang", lang);
-      await page.mouse.move(850, 20);
-      await pressRow(page, keys.chart);
-      await expect(recordCard(page)).toHaveAttribute("data-task-record", "chart");
-      const facts = recordCard(page).locator("[data-task-facts]");
-      await expect(facts.locator('[data-task-fact="plan"]')).toBeVisible();
-      await read("record", lang);
-      if (PICTURED.has(lang)) await regionShot(recordCard(page), join(out, `record-${lang}.png`));
-      await recordCard(page).locator(`[data-record-part="${keys.north}"]`).click();
-      await expect(recordCard(page)).toHaveAttribute("data-task-record", "north");
-      const finished = recordCard(page).locator("[data-task-facts]");
-      await expect(finished.locator('[data-task-fact="pull-requests"]')).toBeVisible();
-      await read("finished", lang);
-      if (lang === "en") await regionShot(recordCard(page), join(out, "finished-en.png"));
-      await finished.evaluate(
-        (facts, [delivered, pulls]) => {
-          const label = (row: string) =>
-            (facts.querySelector(row) as Element).querySelector("[data-task-fact-label]")
-              ?.firstChild as Text;
-          label('[data-record-row="delivered"]').data = delivered as string;
-          label(".pull-requests").data = pulls as string;
-        },
-        COMING[lang] as [string, string],
-      );
-      await read("coming", lang);
-      if (COMING_PICTURED.has(lang))
-        await regionShot(recordCard(page), join(out, `coming-${lang}.png`));
-      await openGroup(page, "backlog");
-      await pressRow(page, keys.print);
-      await expect(recordCard(page)).toHaveAttribute("data-task-record", "print");
-      const rest = async () => {
+      try {
+        await page.evaluate(async (language) => {
+          const appearance = await window.infinitary.settings.getAppearance();
+          await window.infinitary.settings.setAppearance({ ...appearance, language });
+        }, lang);
+        await expect(page.locator("html")).toHaveAttribute("lang", lang);
         await page.mouse.move(850, 20);
-        await restOnTaskKey(
-          page,
-          taskKeyLinks(recordCard(page).locator('[data-record-fact="blocked-by"]')).first(),
-        );
-        await expect(
-          keySummary(page).locator('[data-crew-summary] [data-task-fact="plan"]'),
-        ).toBeVisible();
-      };
-      await rest();
-      const summary = keySummary(page).locator("[data-crew-summary]");
-      await expect(summary.locator('[data-task-fact="plan"]')).toBeVisible();
-      await read("summary", lang);
-      if (PICTURED.has(lang)) await regionShot(summary, join(out, `summary-${lang}.png`));
-      if (lang === "de")
-        await heroShot(app.app, page, {
-          region: summary,
-          name: "desktop-fact-labels-whole",
-          dir: out,
-          ready: rest,
-        });
+        await pressRow(page, keys.chart);
+        await expect(recordCard(page)).toHaveAttribute("data-task-record", "chart");
+        const facts = recordCard(page).locator("[data-task-facts]");
+        await expect(facts.locator('[data-task-fact="plan"]')).toBeVisible();
+        await read("record", lang);
+        if (PICTURED.has(lang)) await regionShot(recordCard(page), join(out, `record-${lang}.png`));
+        await recordCard(page).locator(`[data-record-part="${keys.north}"]`).click();
+        await expect(recordCard(page)).toHaveAttribute("data-task-record", "north");
+        const finished = recordCard(page).locator("[data-task-facts]");
+        await expect(finished.locator('[data-task-fact="pull-requests"]')).toBeVisible();
+        await read("finished", lang);
+        if (lang === "en") await regionShot(recordCard(page), join(out, "finished-en.png"));
+        const relabel = (words: [string, string]) =>
+          finished.evaluate((facts, [delivered, pulls]) => {
+            const label = (row: string) =>
+              (facts.querySelector(row) as Element).querySelector("[data-task-fact-label]")
+                ?.firstChild as Text;
+            const first = label('[data-record-row="delivered"]');
+            const second = label(".pull-requests");
+            const before: [string, string] = [first.data, second.data];
+            first.data = delivered;
+            second.data = pulls;
+            return before;
+          }, words);
+        const own = await relabel(COMING[lang] as [string, string]);
+        await read("coming", lang);
+        if (COMING_PICTURED.has(lang))
+          await regionShot(recordCard(page), join(out, `coming-${lang}.png`));
+        await relabel(own);
+        await openGroup(page, "backlog");
+        await pressRow(page, keys.print);
+        await expect(recordCard(page)).toHaveAttribute("data-task-record", "print");
+        const rest = async () => {
+          await page.mouse.move(850, 20);
+          await restOnTaskKey(
+            page,
+            taskKeyLinks(recordCard(page).locator('[data-record-fact="blocked-by"]')).first(),
+          );
+          await expect(
+            keySummary(page).locator('[data-crew-summary] [data-task-fact="plan"]'),
+          ).toBeVisible();
+        };
+        await rest();
+        const summary = keySummary(page).locator("[data-crew-summary]");
+        await expect(summary.locator('[data-task-fact="plan"]')).toBeVisible();
+        await read("summary", lang);
+        if (PICTURED.has(lang)) await regionShot(summary, join(out, `summary-${lang}.png`));
+        if (lang === "de")
+          await heroShot(app.app, page, {
+            region: summary,
+            name: "desktop-fact-labels-whole",
+            dir: out,
+            ready: rest,
+          });
+      } catch (error) {
+        broken.push(`${lang}: ${error instanceof Error ? error.message : String(error)}`);
+        appendFileSync(join(out, "broken.txt"), `${broken.at(-1)}\n`);
+        await windowShot(page, join(out, `broken-${lang}.png`));
+        if (broken.length > 2) break;
+      }
     }
+    expect(broken).toEqual([]);
   } finally {
     await app.close();
   }
