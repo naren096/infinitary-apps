@@ -4,7 +4,8 @@ import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { seedTask } from "../tasks/seedTask";
 import { TaskService } from "../tasks/taskService";
 import { openDatabase } from "./db";
-import { addTaskMarkers, MIGRATIONS } from "./migrations";
+import { MIGRATIONS } from "./migrations";
+import { addTaskMarkers } from "./taskMarkerMigration";
 
 /**
  * The task_markers table (INF-16593's approved plan, part task-markers): one
