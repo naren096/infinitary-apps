@@ -327939,7 +327939,9 @@ ${startersHtml()}`;
     running: string().min(1).optional(),
     from: string().min(1).optional(),
     offered: string().min(1).optional(),
-    keepCrashHold: literal(true).optional()
+    keepCrashHold: literal(true).optional(),
+    /** A carry-on move (`MoveAsk.carryOn`), which runs at its turn's end by the same rule. */
+    carryOn: literal(true).optional()
   });
   const modelSwitchViewSchema = object({
     to: string().optional(),
