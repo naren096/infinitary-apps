@@ -135,14 +135,14 @@ export const BATCH_WORDS = {
    */
   // i18n-exempt: a task line beside the left-out lines here, which carry the batch's English reasons
   rebuild: (reason: string, head: string) =>
-    `This change clashes with the open batch: ${reason}. Its crewmate was told to rebuild it on the batch's version ${head} now, so it goes in line right behind that batch's changes.`,
+    `This change clashes with the open batch: ${reason}. Its crewmate was told to rebuild it on the batch's version ${head} now, so it goes in line behind that batch's changes and those already waiting.`,
   /**
    * Its crewmate was told, while the change waited in line, to rebuild it on
    * a practice version of the next batch (docs/forge.md, "A change rebuilt while it waits").
    */
   // i18n-exempt: a task line beside the left-out lines here, which carry the batch's English reasons
   rebuildWaiting: (reason: string, head: string) =>
-    `This change clashes with the changes waiting ahead of it for the next batch: ${reason}. Its crewmate was told to rebuild it now on ${head}, a practice version of the next batch, so it goes in line right behind them.`,
+    `This change waits for the next batch, but ${reason}. Its crewmate was told to rebuild it now on ${head}, a practice version of the next batch, so it goes in line behind every change then waiting.`,
   /** Its crewmate was told, while the change waited in line, to bring it up to date with the branch work goes into. */
   // i18n-exempt: a task line beside the left-out lines here, which carry the batch's English reasons
   rebuildMain: (reason: string, head: string) =>
