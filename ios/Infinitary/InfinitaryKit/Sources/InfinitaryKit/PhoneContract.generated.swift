@@ -401,73 +401,73 @@ public enum PhoneTaskGroup: String, CaseIterable, Sendable {
 }
 
 public enum PhoneTaskRowWords {
-    public static let starting = PhoneMessages.`nowPanelRowStarting`()
-    public static let couldNotStart = PhoneMessages.`nowPanelRowCouldNotStart`()
-    public static let checks = PhoneMessages.`nowPanelRowChecks`()
-    public static let batch = PhoneMessages.`nowPanelRowBatch`()
-    public static let waiting = PhoneMessages.`nowPanelRowWaiting`()
-    public static let blocked = PhoneMessages.`nowPanelRowBlocked`()
-    public static let held = PhoneMessages.`nowPanelRowHeld`()
-    public static let maintainers = PhoneMessages.`nowPanelRowMaintainers`()
-    public static let putOff = PhoneMessages.`nowPanelRowPutOff`()
-    public static let firstmate = PhoneMessages.`nowPanelRowFirstmate`()
-    public static let reachConnecting = PhoneMessages.`nowPanelRowConnecting`()
-    public static let reachUpdating = PhoneMessages.`nowPanelRowUpdating`()
-    public static let reachRestarting = PhoneMessages.`nowPanelRowRestarting`()
-    public static let reachNoNewWork = PhoneMessages.`nowPanelRowNoNewWork`()
-    public static let reachAway = PhoneMessages.`nowPanelRowAway`()
-    public static let earlier = PhoneWords.sentence(PhoneMessages.`nowPanelGroupEarlier`())
-    public static let pinned = PhoneWords.sentence(PhoneMessages.`nowPanelGroupPinned`())
-    public static let start = PhoneMessages.`nowPanelRowStart`()
-    public static let tryAgain = PhoneMessages.`nowPanelRowTryAgain`()
+    public static var starting: String { PhoneMessages.`nowPanelRowStarting`() }
+    public static var couldNotStart: String { PhoneMessages.`nowPanelRowCouldNotStart`() }
+    public static var checks: String { PhoneMessages.`nowPanelRowChecks`() }
+    public static var batch: String { PhoneMessages.`nowPanelRowBatch`() }
+    public static var waiting: String { PhoneMessages.`nowPanelRowWaiting`() }
+    public static var blocked: String { PhoneMessages.`nowPanelRowBlocked`() }
+    public static var held: String { PhoneMessages.`nowPanelRowHeld`() }
+    public static var maintainers: String { PhoneMessages.`nowPanelRowMaintainers`() }
+    public static var putOff: String { PhoneMessages.`nowPanelRowPutOff`() }
+    public static var firstmate: String { PhoneMessages.`nowPanelRowFirstmate`() }
+    public static var reachConnecting: String { PhoneMessages.`nowPanelRowConnecting`() }
+    public static var reachUpdating: String { PhoneMessages.`nowPanelRowUpdating`() }
+    public static var reachRestarting: String { PhoneMessages.`nowPanelRowRestarting`() }
+    public static var reachNoNewWork: String { PhoneMessages.`nowPanelRowNoNewWork`() }
+    public static var reachAway: String { PhoneMessages.`nowPanelRowAway`() }
+    public static var earlier: String { PhoneWords.sentence(PhoneMessages.`nowPanelGroupEarlier`()) }
+    public static var pinned: String { PhoneWords.sentence(PhoneMessages.`nowPanelGroupPinned`()) }
+    public static var start: String { PhoneMessages.`nowPanelRowStart`() }
+    public static var tryAgain: String { PhoneMessages.`nowPanelRowTryAgain`() }
     public static func foundOn(_ key: String) -> String { PhoneMessages.`nowPanelRowFoundOn`(key: key) }
     public static func newCount(_ count: Int) -> String { " · \(PhoneMessages.`nowPanelRowNewCount`(count: count))" }
     public static func failedCount(_ count: Int) -> String { " · \(PhoneMessages.`nowPanelRowFailedCount`(count: count))" }
 }
 
 public enum PhoneRowMoveWords {
-    public static let queue = PhoneMessages.`nowPanelBoardQueueLabel`()
-    public static let unqueue = PhoneMessages.`nowPanelBoardUnqueueLabel`()
-    public static let start = PhoneMessages.`nowPanelBoardStartLabel`()
-    public static let startNow = PhoneMessages.`nowPanelBoardStartNowLabel`()
-    public static let startedBacklog = PhoneMessages.`nowPanelBoardStartedBacklogText`()
-    public static let pin = PhoneMessages.`taskPinPin`()
-    public static let unpin = PhoneMessages.`taskPinUnpin`()
-    public static let pinDetail = PhoneMessages.`nowPanelBoardPinDetail`()
-    public static let unpinDetail = PhoneMessages.`nowPanelBoardUnpinDetail`()
+    public static var queue: String { PhoneMessages.`nowPanelBoardQueueLabel`() }
+    public static var unqueue: String { PhoneMessages.`nowPanelBoardUnqueueLabel`() }
+    public static var start: String { PhoneMessages.`nowPanelBoardStartLabel`() }
+    public static var startNow: String { PhoneMessages.`nowPanelBoardStartNowLabel`() }
+    public static var startedBacklog: String { PhoneMessages.`nowPanelBoardStartedBacklogText`() }
+    public static var pin: String { PhoneMessages.`taskPinPin`() }
+    public static var unpin: String { PhoneMessages.`taskPinUnpin`() }
+    public static var pinDetail: String { PhoneMessages.`nowPanelBoardPinDetail`() }
+    public static var unpinDetail: String { PhoneMessages.`nowPanelBoardUnpinDetail`() }
 }
 
 public enum PhoneRecordWords {
-    public static let info = PhoneMessages.`taskTabInfo`()
-    public static let cards = PhoneMessages.`taskTabCards`()
-    public static let activity = PhoneMessages.`taskTabActivity`()
-    public static let crewmate = PhoneMessages.`taskTabCrewmate`()
-    public static let next = ["start": PhoneMessages.`recordStart`(), "try-again": PhoneMessages.`recordTryAgain`(), "starting": PhoneMessages.`recordStarting`(), "start-again": PhoneMessages.`recordStartAgain`(), "continue": PhoneMessages.`recordContinue`(), "show-card": PhoneMessages.`recordShowCard`(), "answer-done": PhoneMessages.`cardAnswerDone`()]
-    public static let dropTask = PhoneMessages.`recordDropTask`()
-    public static let dropCancel = PhoneMessages.`recordDropCancel`()
-    public static let dropReviewStale = PhoneMessages.`recordDropReviewStale`()
-    public static let crewWorking = PhoneMessages.`crewmateWorking`()
-    public static let crewStop = PhoneMessages.`crewmateStop`()
-    public static let crewStopping = PhoneMessages.`crewmateStopping`()
-    public static let crewIdle = PhoneMessages.`crewmateIdle`()
-    public static let crewWaiting = PhoneMessages.`crewmateWaiting`()
-    public static let crewPaused = PhoneMessages.`crewmatePaused`()
-    public static let crewClosed = PhoneMessages.`crewmateClosed`()
-    public static let crewField = PhoneMessages.`crewmateField`()
-    public static let crewPlaceholderWorking = PhoneMessages.`crewmatePlaceholderWorking`()
-    public static let crewPlaceholderIdle = PhoneMessages.`crewmatePlaceholderIdle`()
-    public static let crewEmpty = PhoneMessages.`crewmateEmpty`()
-    public static let crewUnreadable = PhoneMessages.`crewmateUnreadable`()
-    public static let crewBrief = PhoneMessages.`crewmateBrief`()
-    public static let crewFirstmate = PhoneMessages.`crewmateFirstmate`()
-    public static let crewApp = PhoneMessages.`crewmateApp`()
-    public static let care = ["quick": PhoneMessages.`feedCareQuick`(), "standard": PhoneMessages.`feedCareStandard`(), "reviewed": PhoneMessages.`feedCareReviewed`()]
-    public static let policyDelivery = ["direct-pr": PhoneMessages.`cardRecordDeliveryDirectPr`(), "queue-pr": PhoneMessages.`cardRecordDeliveryQueuePr`(), "local-only": PhoneMessages.`cardRecordDeliveryLocalOnly`()]
-    public static let policyMergesOn = PhoneMessages.`mergesOnItsOwn`()
-    public static let policyMergesOff = PhoneMessages.`policyAsksFirst`()
-    public static let policySource = ["task": PhoneMessages.`policySourceTask`(), "project": PhoneMessages.`policySourceProject`(), "parent": PhoneMessages.`policySourceParent`()]
-    public static let policyHelper = PhoneMessages.`policyHelper`()
-    public static let policyCareBound = PhoneMessages.`policyCareBound`()
+    public static var info: String { PhoneMessages.`taskTabInfo`() }
+    public static var cards: String { PhoneMessages.`taskTabCards`() }
+    public static var activity: String { PhoneMessages.`taskTabActivity`() }
+    public static var crewmate: String { PhoneMessages.`taskTabCrewmate`() }
+    public static var next: [String: String] { ["start": PhoneMessages.`recordStart`(), "try-again": PhoneMessages.`recordTryAgain`(), "starting": PhoneMessages.`recordStarting`(), "start-again": PhoneMessages.`recordStartAgain`(), "continue": PhoneMessages.`recordContinue`(), "show-card": PhoneMessages.`recordShowCard`(), "answer-done": PhoneMessages.`cardAnswerDone`()] }
+    public static var dropTask: String { PhoneMessages.`recordDropTask`() }
+    public static var dropCancel: String { PhoneMessages.`recordDropCancel`() }
+    public static var dropReviewStale: String { PhoneMessages.`recordDropReviewStale`() }
+    public static var crewWorking: String { PhoneMessages.`crewmateWorking`() }
+    public static var crewStop: String { PhoneMessages.`crewmateStop`() }
+    public static var crewStopping: String { PhoneMessages.`crewmateStopping`() }
+    public static var crewIdle: String { PhoneMessages.`crewmateIdle`() }
+    public static var crewWaiting: String { PhoneMessages.`crewmateWaiting`() }
+    public static var crewPaused: String { PhoneMessages.`crewmatePaused`() }
+    public static var crewClosed: String { PhoneMessages.`crewmateClosed`() }
+    public static var crewField: String { PhoneMessages.`crewmateField`() }
+    public static var crewPlaceholderWorking: String { PhoneMessages.`crewmatePlaceholderWorking`() }
+    public static var crewPlaceholderIdle: String { PhoneMessages.`crewmatePlaceholderIdle`() }
+    public static var crewEmpty: String { PhoneMessages.`crewmateEmpty`() }
+    public static var crewUnreadable: String { PhoneMessages.`crewmateUnreadable`() }
+    public static var crewBrief: String { PhoneMessages.`crewmateBrief`() }
+    public static var crewFirstmate: String { PhoneMessages.`crewmateFirstmate`() }
+    public static var crewApp: String { PhoneMessages.`crewmateApp`() }
+    public static var care: [String: String] { ["quick": PhoneMessages.`feedCareQuick`(), "standard": PhoneMessages.`feedCareStandard`(), "reviewed": PhoneMessages.`feedCareReviewed`()] }
+    public static var policyDelivery: [String: String] { ["direct-pr": PhoneMessages.`cardRecordDeliveryDirectPr`(), "queue-pr": PhoneMessages.`cardRecordDeliveryQueuePr`(), "local-only": PhoneMessages.`cardRecordDeliveryLocalOnly`()] }
+    public static var policyMergesOn: String { PhoneMessages.`mergesOnItsOwn`() }
+    public static var policyMergesOff: String { PhoneMessages.`policyAsksFirst`() }
+    public static var policySource: [String: String] { ["task": PhoneMessages.`policySourceTask`(), "project": PhoneMessages.`policySourceProject`(), "parent": PhoneMessages.`policySourceParent`()] }
+    public static var policyHelper: String { PhoneMessages.`policyHelper`() }
+    public static var policyCareBound: String { PhoneMessages.`policyCareBound`() }
 }
 
 public enum PhonePastEnding {
@@ -532,8 +532,8 @@ public enum PhoneDiagnosticDevice: String, Sendable {
 public enum PhoneDecision {
     public static let format = "infinitary-secrets-decision/1"
     public static let allow = "decision:allow"
-    public static let allowWords = PhoneMessages.`secretsAllowOnce`()
-    public static let denyWords = PhoneMessages.`secretsDeny`()
+    public static var allowWords: String { PhoneMessages.`secretsAllowOnce`() }
+    public static var denyWords: String { PhoneMessages.`secretsDeny`() }
     /// A shared Secrets card's row box: its answer name is this prefix and the use's request, ticked when it holds `rowValue`.
     public static let rowField = "inf-secret-allow-"
     public static let rowValue = "allow"
@@ -576,13 +576,13 @@ public enum PhoneGoogleWords {
     public static let noticeClosing = "Infinitary runs no server that receives your Google data. Your Google data is never sold, used for ads, or used by Infinitary to train AI models."
     public static let accept = "Accept and continue to Google"
     public static let cancel = "Cancel"
-    public static let waiting = PhoneMessages.`integrationsSignInWaiting`(name: name)
-    public static let again = PhoneMessages.`integrationsSignInAgain`()
-    public static let stop = PhoneMessages.`integrationsSignInCancel`()
-    public static let pasteLead = PhoneMessages.`viewReturnPasteLead`(name: name)
-    public static let pasteLabel = PhoneMessages.`viewReturnPasteLabel`(name: name)
-    public static let pastePlaceholder = PhoneMessages.`viewReturnPastePlaceholder`()
-    public static let pasteRefused = PhoneMessages.`viewReturnPasteRefused`()
+    public static var waiting: String { PhoneMessages.`integrationsSignInWaiting`(name: name) }
+    public static var again: String { PhoneMessages.`integrationsSignInAgain`() }
+    public static var stop: String { PhoneMessages.`integrationsSignInCancel`() }
+    public static var pasteLead: String { PhoneMessages.`viewReturnPasteLead`(name: name) }
+    public static var pasteLabel: String { PhoneMessages.`viewReturnPasteLabel`(name: name) }
+    public static var pastePlaceholder: String { PhoneMessages.`viewReturnPastePlaceholder`() }
+    public static var pasteRefused: String { PhoneMessages.`viewReturnPasteRefused`() }
     public static func send(_ mac: String) -> String { PhoneMessages.`viewReturnPasteSend`(mac: mac) }
     public static func updateThere(_ mac: String) -> String { PhoneMessages.`viewGoogleUpdateThere`(mac: mac) }
 }
@@ -657,8 +657,8 @@ public enum PhonePanelRequest: String, Sendable, CaseIterable {
 }
 
 public enum PhonePanelWords {
-    public static let retry = PhoneMessages.`panelRetry`()
-    public static let unresponsive = PhoneMessages.`panelUnresponsiveLine`()
+    public static var retry: String { PhoneMessages.`panelRetry`() }
+    public static var unresponsive: String { PhoneMessages.`panelUnresponsiveLine`() }
     public static func couldNotOpen(_ failure: String) -> String { PhoneMessages.`panelCouldNotOpen`(failure: failure) }
     public static let openCardsMax = 50
     public static let defaultCardWidth = "wide"
