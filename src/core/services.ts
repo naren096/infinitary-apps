@@ -415,12 +415,20 @@ export async function createServices(
   const broadcastEvent = eventSeam.broadcastEvent;
   const modelLabel = (model: string) => slots.nameOf(parseOfferingKey(model));
   // The record's Activity, timeline and transcripts read what each crewmate did from its kept sessions.
-  const crewRecords = startHomeCrewRecords({ paths, vault, tasks, cards: cardStore, modelLabel });
+  const crewRecords = startHomeCrewRecords({
+    paths,
+    vault,
+    tasks,
+    cards: cardStore,
+    modelLabel,
+    ...(host.recordProcess ? { recordReader } : {}),
+  });
   const { crewmateTranscript, timeline } = crewRecords;
   const {
     taskProtocol,
     late: taskFacts,
     taskTime,
+    taskAhead,
   } = startHomeTaskProtocol({
     tasks,
     paths,
@@ -429,7 +437,7 @@ export async function createServices(
     crewRecords,
     ledger,
     settings,
-    searchClosed: host.recordProcess ? recordReader : undefined,
+    recordReader: host.recordProcess ? recordReader : undefined,
     modelLabel,
     step,
     currentStep: () => passSteps.current(),
@@ -981,6 +989,7 @@ export async function createServices(
     repos,
     crewRecords,
     taskTime,
+    taskAhead,
     cardStore,
     knowledge,
     inbox,
