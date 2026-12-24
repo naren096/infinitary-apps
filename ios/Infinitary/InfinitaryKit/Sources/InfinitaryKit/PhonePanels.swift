@@ -82,7 +82,7 @@ public struct PhonePanel: Decodable, Sendable, Equatable, Identifiable {
     public var owner: String? { isApp ? nil : by }
     /// Its title as the phone names it: one of the app's own in the phone's language, as the desktop words it
     /// (`PhonePanelWords.appTitle`), or the computer's English for one this phone has no words for; any other as served.
-    public var shownTitle: String { isApp ? PhonePanelWords.appTitle(id) ?? title : title }
+    public var shownTitle: String { title }
     /// What the status mark by its name says, most urgent first, as the desktop's `panelStatusSections` orders it.
     public var statusSections: [PhonePanelStatus] {
         var sections: [PhonePanelStatus] = []

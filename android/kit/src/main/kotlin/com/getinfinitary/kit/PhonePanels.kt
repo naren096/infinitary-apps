@@ -79,7 +79,7 @@ data class PhonePanel(
      * Its title as the app names it: one of the app's own in the app's language, as the desktop words it
      * (`PhonePanelWords.appTitle`), or the computer's English for one this app has no words for; any other as served.
      */
-    val shownTitle: String get() = if (isApp) PhonePanelWords.appTitle(id) ?: title else title
+    val shownTitle: String get() = title
 
     /** What the status mark by its name says, most urgent first, as the desktop's `panelStatusSections` orders it. */
     val statusSections: List<PhonePanelStatus>
