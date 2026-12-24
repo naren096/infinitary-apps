@@ -155,8 +155,8 @@ extension EnvironmentValues {
     func panelsScrolled(offset: Double, travel: Double, inset: Double) {
         guard panelsReadable else { return }
         if panelsInset != inset { panelsInset = inset; panelsRule.rebase() }
-        if !panelsRule.hidden { panelsOverflow = travel }
-        panelsChrome { $0.scrolled(.init(offset: offset, travel: travel, overflow: panelsOverflow, zone: 0, lift: panelsLift)) }
+        panelsOverflow = travel
+        panelsChrome { $0.scrolled(.init(offset: offset, travel: travel, overflow: panelsOverflow, zone: 0, lift: 0)) }
     }
     /// The column's overflow with the bar in place, as `restOverflow` is the card's.
     @ObservationIgnored private var panelsOverflow: Double = 0
@@ -190,7 +190,7 @@ extension EnvironmentValues {
     private func panelsRested() {
         panelsLift = Double(max(0, panelsRestTop - panelsWindowTop))
         let room = max(0, panelsRestTop - panelsTop)
-        if room != panelsBarRoom { panelsBarRoom = room }
+        _ = room
     }
 
     func panelsChrome(_ change: (inout PhoneChrome) -> Void) {
