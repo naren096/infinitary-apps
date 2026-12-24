@@ -99,6 +99,21 @@ extension PhoneJourney {
         picture("panel-file-viewer")
         let copy = try await copyDigests().first { $0.key.hasSuffix("/\(name)") }
         XCTAssertEqual(copy?.value, sha256, "The viewer's report is not the whole file the panel kept")
+        // Diagnostic branch only.
+        try await diagOutside("panels-files", popover: app.otherElements["ActivityListView"],
+            tapAt: app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.2, dy: 0.5)),
+            spots: {
+                let window = app.windows.firstMatch
+                return [DiagSpot(name: "on the page", point: window.coordinate(withNormalizedOffset: CGVector(dx: 0.2, dy: 0.5))),
+                        DiagSpot(name: "on the title bar", point: window.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: 366, dy: 44)))]
+            },
+            under: { "viewer \(viewerClose.exists), words \(title.exists ? "\(title.frame)" : "not drawn")" },
+            open: {
+                if !viewerClose.exists { tapOnPhone(show); XCTAssertTrue(viewerClose.waitForPresence(timeout: 45)); _ = title.waitForPresence(timeout: 20) }
+                let share = app.buttons["Share"].firstMatch
+                XCTAssertTrue(share.waitForPresence(timeout: 10))
+                tapOnPhone(whereSteady: share, in: app)
+            })
         try await shareAndCloseViewer(viewerClose)
         try await noCopies("The viewer closed and left its copy")
         XCTAssertFalse(strip.exists, "A file that opened leaves no strip\n\(app.debugDescription)")

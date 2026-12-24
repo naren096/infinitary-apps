@@ -1,5 +1,6 @@
 import InfinitaryKit
 import SwiftUI
+import notify
 
 @main struct InfinitaryApp: App {
     // INF-4794: the delegate owns the model, so iOS's push address, grants and notification taps reach it.
@@ -10,6 +11,7 @@ import SwiftUI
 
     init() {
         #if targetEnvironment(simulator)
+        DiagOutsideTouch.install()
         // The rest part's Secrets journey asks the disposable simulator for a damaged approval record at launch.
         let environment = ProcessInfo.processInfo.environment
         if environment["INFINITARY_ISOLATED_PHONE_TEST"] == "1", environment["INFINITARY_DAMAGED_APPROVAL"] == "1" {
@@ -429,3 +431,114 @@ struct PhoneSettingsRequest: Equatable {
     /// Command-Comma from a page under the list does after an earlier Command-Comma.
     var number = 0
 }
+
+#if targetEnvironment(simulator)
+/// Diagnostic branch only: when the journey arms it, the next touch pauses this simulator's SpringBoard for the time the
+/// journey names, and the log says which recognizers the touch reached and what under it moved.
+@MainActor enum DiagOutsideTouch {
+    static var token: Int32 = 0
+    static var active = false
+    static var watched: [(view: UIView, name: String, start: String, last: String)] = []
+
+    static func install() {
+        notify_register_check("com.getinfinitary.diag.outside", &token)
+        guard let shipped = class_getInstanceMethod(UIApplication.self, #selector(UIApplication.sendEvent(_:))),
+              let paused = class_getInstanceMethod(UIApplication.self, #selector(UIApplication.diagSendEvent(_:))) else { return }
+        method_exchangeImplementations(shipped, paused)
+    }
+
+    nonisolated static func springBoard() -> pid_t? {
+        var mib: [Int32] = [CTL_KERN, KERN_PROC, KERN_PROC_ALL]
+        var size = 0
+        guard sysctl(&mib, 3, nil, &size, nil, 0) == 0 else { return nil }
+        let stride = MemoryLayout<kinfo_proc>.stride
+        var all = [kinfo_proc](repeating: kinfo_proc(), count: size / stride + 64)
+        size = all.count * stride
+        guard sysctl(&mib, 3, &all, &size, nil, 0) == 0 else { return nil }
+        let simulator = getppid()
+        for entry in all.prefix(size / stride) where entry.kp_eproc.e_ppid == simulator {
+            let name = withUnsafeBytes(of: entry.kp_proc.p_comm) { String(decoding: $0.prefix { $0 != 0 }, as: UTF8.self) }
+            if name == "SpringBoard" { return entry.kp_proc.p_pid }
+        }
+        return nil
+    }
+
+    static func place(_ view: UIView) -> String {
+        if let scroll = view as? UIScrollView { return "offset \(scroll.contentOffset.x),\(scroll.contentOffset.y)" }
+        let layer = view.layer.presentation() ?? view.layer
+        return "frame \(layer.frame.minX),\(layer.frame.minY)"
+    }
+
+    static func began(_ touch: UITouch) {
+        var state: UInt64 = 0
+        notify_get_state(token, &state)
+        guard state != 0 else { return }
+        active = true
+        let from = UInt32(state & 0xffff), to = UInt32((state >> 16) & 0xffff)
+        let point = touch.location(in: nil)
+        NSLog("DIAG down %.1f,%.1f pause %u-%u", point.x, point.y, from, to)
+        watched = []
+        func walk(_ view: UIView) {
+            let name = String(describing: type(of: view))
+            if view.window != nil, view is UIScrollView || name.contains("DropShadow"),
+               view.convert(view.bounds, to: nil).contains(point) {
+                let start = place(view)
+                watched.append((view, name, start, start))
+            }
+            view.subviews.forEach(walk)
+        }
+        touch.window?.windowScene?.windows.forEach(walk)
+        NSLog("DIAG under %@", watched.map { "\($0.name) \($0.start)" }.joined(separator: " | "))
+        guard to > from else { return }
+        Thread.detachNewThread {
+            guard let pid = springBoard() else { NSLog("DIAG no SpringBoard found"); return }
+            if from > 0 { usleep(from * 1000) }
+            let stopped = kill(pid, SIGSTOP)
+            NSLog("DIAG SpringBoard %d paused: %d", pid, stopped)
+            usleep((to - from) * 1000)
+            let resumed = kill(pid, SIGCONT)
+            NSLog("DIAG SpringBoard %d resumed: %d", pid, resumed)
+        }
+    }
+
+    static func after(_ touch: UITouch) {
+        let ending = touch.phase == .ended || touch.phase == .cancelled
+        if touch.phase == .began || ending {
+            var chain: [String] = []
+            var view = touch.view
+            while let shown = view { chain.append(String(describing: type(of: shown))); view = shown.superview }
+            NSLog("DIAG phase %d hit %@", touch.phase.rawValue, chain.joined(separator: " < "))
+        }
+        let heard = (touch.gestureRecognizers ?? []).filter { ending || $0.state != .possible && $0.state != .failed }
+        for recognizer in heard {
+            NSLog("DIAG phase %d recognizer %@ on %@ state %d", touch.phase.rawValue, String(describing: type(of: recognizer)),
+                  recognizer.view.map { String(describing: type(of: $0)) } ?? "none", recognizer.state.rawValue)
+        }
+        moved("during")
+        guard ending else { return }
+        active = false
+        Task { @MainActor in
+            for _ in 0..<12 { try? await Task.sleep(for: .milliseconds(50)); moved("after") }
+            NSLog("DIAG touch read to its end")
+        }
+    }
+
+    static func moved(_ when: String) {
+        for index in watched.indices {
+            let now = place(watched[index].view)
+            guard now != watched[index].last else { continue }
+            watched[index].last = now
+            NSLog("DIAG moved %@ %@ from %@ to %@", when, watched[index].name, watched[index].start, now)
+        }
+    }
+}
+
+extension UIApplication {
+    @objc func diagSendEvent(_ event: UIEvent) {
+        let touch = event.type == .touches ? event.allTouches?.first : nil
+        if let touch, touch.phase == .began { DiagOutsideTouch.began(touch) }
+        diagSendEvent(event)
+        if let touch, DiagOutsideTouch.active { DiagOutsideTouch.after(touch) }
+    }
+}
+#endif

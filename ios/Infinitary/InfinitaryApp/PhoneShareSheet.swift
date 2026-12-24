@@ -217,6 +217,7 @@ struct PhoneShareSheet: View {
                 Button(copied ? PhoneMessages.cardShareCopied() : PhoneMessages.cardShareCopyLink()) {
                     UIPasteboard.general.string = link.url
                     copied = true
+                    PhoneShareActivity.share(link.url, from: createFrame) // Diagnostic branch only.
                 }
                 .buttonStyle(PhoneChoiceStyle(.primary)).accessibilityIdentifier("share-copy")
             } else {
