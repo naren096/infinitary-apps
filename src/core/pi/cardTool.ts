@@ -459,10 +459,15 @@ export const REPLY_ALONE_REFUSAL =
   "Card refused: give title and body. Leave them out only to write reply alone, with id naming the card whose thread it writes on. Nothing was shown.";
 
 /**
- * The refusal of a first mate reply alone that names reads, sql, files or actions. A write with
- * no body adds a line to the thread and leaves the card as it is, so whatever it named would be
- * dropped with no word; a card's reads, views, files and buttons change only with its body.
- * An empty list names nothing, so it drops nothing and the line is written.
+ * The refusal of a first mate reply alone that names reads, sql, files, actions, holds_place,
+ * width or asks_again. A write with no body adds a line to the thread and leaves the card as it
+ * is, so whatever it named would be dropped with no word; a card's reads, views, files and buttons
+ * change only with its body.
+ * None of the last three can act on a line either (INF-17102): holds_place brings a card forward
+ * only when it arrives, and a line never moves its card; width sizes a body the line leaves as it
+ * is; asks_again only lets a decision past the repeated-question refusal, and a line asks nothing.
+ * An empty list names nothing, so it drops nothing and the line is written. holds_place false is
+ * the same as leaving it out on every card, so it names nothing either.
  */
 function replyAloneReachRefusal(params: EmitCardParams): string | undefined {
   const named = [
@@ -470,6 +475,9 @@ function replyAloneReachRefusal(params: EmitCardParams): string | undefined {
     params.sql?.length && "sql",
     params.files?.length && "files",
     params.actions?.length && "actions",
+    params.holds_place === true && "holds_place",
+    params.width !== undefined && "width",
+    params.asks_again !== undefined && "asks_again",
   ].filter(Boolean);
   if (named.length === 0) return undefined;
   // i18n-exempt: a refusal served only to the first mate's model
