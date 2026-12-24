@@ -85,7 +85,7 @@ test("pictures of the task fact labels in every language", async ({}, testInfo) 
         ),
       );
   try {
-    await resizeWindow(app.app, page, { width: 1700, height: 900 });
+    await resizeWindow(app.app, page, { width: 1700, height: 1200 });
     await page.emulateMedia({ reducedMotion: "reduce" });
     await expandDock(page, "now");
     const keys = await page.evaluate(async () => ({
@@ -105,13 +105,13 @@ test("pictures of the task fact labels in every language", async ({}, testInfo) 
       const facts = recordCard(page).locator("[data-task-facts]");
       await expect(facts.locator('[data-task-fact="plan"]')).toBeVisible();
       await read("record", lang);
-      if (PICTURED.has(lang)) await regionShot(facts, join(out, `record-${lang}.png`));
+      if (PICTURED.has(lang)) await regionShot(recordCard(page), join(out, `record-${lang}.png`));
       await recordCard(page).locator(`[data-record-part="${keys.north}"]`).click();
       await expect(recordCard(page)).toHaveAttribute("data-task-record", "north");
       const finished = recordCard(page).locator("[data-task-facts]");
       await expect(finished.locator('[data-task-fact="pull-requests"]')).toBeVisible();
       await read("finished", lang);
-      if (lang === "en") await regionShot(finished, join(out, "finished-en.png"));
+      if (lang === "en") await regionShot(recordCard(page), join(out, "finished-en.png"));
       await finished.evaluate(
         (facts, [delivered, pulls]) => {
           const label = (row: string) =>
@@ -123,7 +123,8 @@ test("pictures of the task fact labels in every language", async ({}, testInfo) 
         COMING[lang] as [string, string],
       );
       await read("coming", lang);
-      if (COMING_PICTURED.has(lang)) await regionShot(finished, join(out, `coming-${lang}.png`));
+      if (COMING_PICTURED.has(lang))
+        await regionShot(recordCard(page), join(out, `coming-${lang}.png`));
       await openGroup(page, "backlog");
       await pressRow(page, keys.print);
       await expect(recordCard(page)).toHaveAttribute("data-task-record", "print");
