@@ -61,6 +61,7 @@ import { sourceContext, sourceIdentity } from "../selfSource/resolve";
 import { serveAnswerFiles } from "../session/answerFiles";
 import { SESSION_COMPACTION } from "../session/compaction";
 import {
+  type ConversationFacts,
   CREWMATE_RETRIES,
   conversationBusy,
   conversationWorking,
@@ -305,13 +306,14 @@ export class SessionHost {
     });
     this.work = new SessionHostWork({
       held: this.held,
+      facts: (held) => this.facts(held),
       clientTasks: (task) => this.jobEnds.clientTasks(task).size,
       runningJobs: (task) => options.runningJobCount?.(task) ?? 0,
     });
     this.updates = new UpdateSaves({
       held: this.held,
       stopped: () => this.stopped,
-      busy: (held) => conversationBusy(this.work.facts(held)),
+      busy: (held) => conversationBusy(this.facts(held)),
       writeOut: (held) => this.outbox.writeOut(held),
       flushed: (held) => {
         held.endPending?.();
@@ -325,7 +327,7 @@ export class SessionHost {
       tasks: options.tasks,
       hold: (task) => this.hold(task),
       remember: (held, orderId, answer) => this.remember(held, orderId, answer),
-      busy: (held) => conversationBusy(this.work.facts(held)),
+      busy: (held) => conversationBusy(this.facts(held)),
       releaseConversation: (held) => this.releaseConversation(held),
     };
     // A turn left running by a quit, or a crash, ended then: say so first.
@@ -648,7 +650,7 @@ export class SessionHost {
         if (!held.session) return { ok: true, letGo: true };
         // A conversation in a turn, or carrying on by itself, keeps its client;
         // the idle form also keeps one whose client runs background work.
-        if (keepsClient(this.work.facts(held), detach.idle === true)) {
+        if (keepsClient(this.facts(held), detach.idle === true)) {
           answer = { ok: true, letGo: false };
           break;
         }
@@ -813,11 +815,11 @@ export class SessionHost {
       // and a new one opens, and one still in a turn opens nothing yet, so
       // the home asks again (`fresh-open.md`).
       if (spec.fresh && !reattach) {
-        if (conversationBusy(this.work.facts(held)))
+        if (conversationBusy(this.facts(held)))
           throw new Error(
             "This task's conversation is still in a turn here, so its new one opens once that ends.",
           );
-      } else if (conversationBusy(this.work.facts(held)) || !moved()) {
+      } else if (conversationBusy(this.facts(held)) || !moved()) {
         this.recordJobs(held, true);
         return this.stateOf(held);
       }
@@ -1195,7 +1197,7 @@ export class SessionHost {
     // Files from outside in its hand-over folder go first, whatever its conversation is doing.
     for (const file of asked.files ?? [])
       await rm(join(folders.temp, HANDOVER_IN_DIR_NAME, file), { force: true });
-    if (conversationWorking(this.work.facts(held))) return { status: "waiting", files: [] };
+    if (conversationWorking(this.facts(held))) return { status: "waiting", files: [] };
     const rule = dueRule(asked.kinds);
     const token = held.session ? crewmateResumeToken(held.session.resume()) : undefined;
     const claude = this.options.claudeConfigDirs?.();
@@ -1211,7 +1213,7 @@ export class SessionHost {
     }
     if (due.length === 0) return { status: "unchanged", files: [] };
     // A turn may have started while the files were read.
-    if (conversationWorking(this.work.facts(held))) return { status: "waiting", files: [] };
+    if (conversationWorking(this.facts(held))) return { status: "waiting", files: [] };
     const session = held.session;
     const reopen =
       session && held.spec
@@ -1245,6 +1247,24 @@ export class SessionHost {
       }
     }
     return { status, files: changed, ...(state ? { state } : {}) };
+  }
+
+  /**
+   * What this computer knows of the conversation now, for the rules both
+   * sides share (`conversationBusy`). Its live session follows Claude's or
+   * Pi's own start and stop signals (INF-2332), so it answers for a
+   * prompt's turn and for a turn the crewmate carries on by itself alike. A
+   * prompt's turn this computer started counts from its start until its end
+   * is written (`running`), which covers the moment between the session
+   * settling and that end.
+   */
+  private facts(held: Held): ConversationFacts {
+    return {
+      opening: held.opening !== null,
+      turn: held.state.running !== undefined,
+      streaming: held.session?.isStreaming() === true,
+      clientTasks: this.jobEnds.clientTasks(held.task).size,
+    };
   }
 
   private async releaseConversation(held: Held): Promise<void> {
