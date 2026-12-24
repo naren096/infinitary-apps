@@ -69,6 +69,7 @@ import { branchWhereProjectLives } from "./branchWhereProjectLives";
 import { cloneProject } from "./clone";
 import { APP_GIT_IDENTITY, git, isGitRepo } from "./git";
 import { RepoAccounts } from "./repoAccounts";
+import { forgetBatch, readBatch, saveBatchText } from "./repoBatches";
 import {
   appliedFileSettingsOf,
   fileManages,
@@ -76,7 +77,7 @@ import {
   withFileSettings,
 } from "./repoFileSettings";
 import { forgetProjectServers, hostOf, hostRows, projectServers } from "./repoHosts";
-import { batchOf, fromRow, frozen, ROW_COLUMNS, type Row, saveNewRepo } from "./repoRows";
+import { fromRow, ROW_COLUMNS, type Row, saveNewRepo } from "./repoRows";
 import { applyRepositoryMove, planRepositoryMove, type RepositoryMove } from "./repositoryMove";
 
 /** A fleet-root link to a project folder: a junction on Windows (`folderLinkType`). */
@@ -183,17 +184,6 @@ export class RepoRegistry {
   private readonly fileSettingsWaiting = new Map<
     string,
     { commit: string; settings: ProjectFileSettings }
-  >();
-  /**
-   * Each project's batch record as last parsed, beside the saved text it came
-   * from. A held batch's record runs to hundreds of kilobytes, and the app
-   * reads projects many times a minute, so it is parsed again only when that
-   * text changes. Every reader shares one copy, frozen so that one changing it
-   * in place throws instead of changing it for the next reader.
-   */
-  private readonly parsedBatches = new Map<
-    string,
-    { json: string; read: { batch?: BatchRecord } }
   >();
   /**
    * Whether a runbook offers batched pull requests, as last read. Reading it
@@ -344,9 +334,10 @@ export class RepoRegistry {
   }
 
   list(): RepoView[] {
-    const rows = this.db
-      .prepare(`SELECT ${ROW_COLUMNS} FROM repos ORDER BY added_at`)
-      .all() as Row[];
+    const rows = prepared(
+      this.db,
+      `SELECT ${ROW_COLUMNS} FROM repos ORDER BY added_at`,
+    ).all() as Row[];
     const offered = this.readOffered();
     return rows.map((row) => {
       const view = this.viewOf(row, offered);
@@ -394,11 +385,15 @@ export class RepoRegistry {
     return repo;
   }
 
+  private savedView(row: Row): RepoView {
+    return fromRow(row, row.batched ? readBatch(this.db, row.id) : {});
+  }
+
   private viewOf(row: Row, offered: boolean | undefined): RepoView {
     const limit = row.kind === "personal" ? null : this.costLimits.limitOf("project", row.id);
     return withFileSettings(
       {
-        ...fromRow(row, (json) => this.parsedBatch(row.id, json)),
+        ...this.savedView(row),
         ...(row.kind === "personal" ? {} : { costLimit: limit }),
         ...(offered !== undefined && row.kind !== "personal" ? { batchesOffered: offered } : {}),
       },
@@ -480,14 +475,6 @@ export class RepoRegistry {
     return next;
   }
 
-  private parsedBatch(id: string, json: string): { batch?: BatchRecord } {
-    const kept = this.parsedBatches.get(id);
-    if (kept?.json === json) return kept.read;
-    const read = frozen(batchOf(json));
-    this.parsedBatches.set(id, { json, read });
-    return read;
-  }
-
   private readOffered(): boolean | undefined {
     const offered = this.options.batchesOffered?.();
     this.offeredRead = { offered };
@@ -550,7 +537,7 @@ export class RepoRegistry {
       const origin = spec.origin.trim();
       if (!origin) throw new Error("clone needs a remote URL in origin.");
       const existing = sameOrigin(origin);
-      if (existing) return { existing: fromRow(existing) };
+      if (existing) return { existing: this.savedView(existing) };
       const parent = this.newProjectParent();
       const left = await this.leftFolder(spec.name ?? nameFromOrigin(origin), parent, origin);
       if (left)
@@ -603,7 +590,7 @@ export class RepoRegistry {
           .then((url) => url || null)
           .catch(() => null);
     const existing = sameOrigin(origin);
-    if (existing) return { existing: fromRow(existing) };
+    if (existing) return { existing: this.savedView(existing) };
     return {
       name: this.uniqueName(spec.name ?? basename(abs), undefined, left && realPath(left)),
       origin,
@@ -661,7 +648,7 @@ export class RepoRegistry {
     const existing = this.db
       .prepare(`SELECT ${ROW_COLUMNS} FROM repos WHERE name = ?`)
       .get(PERSONAL_WORKSPACE_NAME) as Row | undefined;
-    if (existing) return fromRow(existing);
+    if (existing) return this.savedView(existing);
     const repo = this.insert({
       name: PERSONAL_WORKSPACE_NAME,
       path: workspaceDir,
@@ -679,7 +666,7 @@ export class RepoRegistry {
     const row = this.db
       .prepare(`SELECT ${ROW_COLUMNS} FROM repos WHERE name = ?`)
       .get(PERSONAL_WORKSPACE_NAME) as Row | undefined;
-    return row ? fromRow(row) : undefined;
+    return row ? this.savedView(row) : undefined;
   }
 
   /** The registry is the only writer of verified host identities and contribution consent. */
@@ -1023,7 +1010,7 @@ export class RepoRegistry {
       !normalized.paused;
     const json = empty ? null : JSON.stringify(batchRecordSchema.parse(normalized));
     if (json === (repo.batch ? JSON.stringify(repo.batch) : null)) return repo;
-    this.db.prepare("UPDATE repos SET batch_json = ? WHERE id = ?").run(json, id);
+    saveBatchText(this.db, id, json);
     this.projection?.delete(id);
     const next = this.get(id) as RepoView;
     for (const listener of [...this.batchListeners]) listener(next);
@@ -1161,6 +1148,7 @@ export class RepoRegistry {
       const project = this.projects.forRepo(id);
       this.db.prepare("DELETE FROM repos WHERE id = ?").run(id);
       forgetProjectServers(this.db);
+      forgetBatch(this.db, id);
       this.projection?.delete(id);
       if (!project) return;
       // The project archives once its last repository leaves, never deletes:
@@ -1240,7 +1228,7 @@ export class RepoRegistry {
     const existing = this.db
       .prepare(`SELECT ${ROW_COLUMNS} FROM repos WHERE origin = ? AND setup_kind = 'clone'`)
       .get(origin) as Row | undefined;
-    if (existing) return { repo: fromRow(existing), created: false };
+    if (existing) return { repo: this.savedView(existing), created: false };
     const place = this.placeOf(into);
     const parent = this.newProjectParent();
     const left = await this.leftFolder(name ?? nameFromOrigin(origin), parent, origin);
@@ -1398,7 +1386,7 @@ export class RepoRegistry {
     const row = this.db.prepare(`SELECT ${ROW_COLUMNS} FROM repos WHERE path = ?`).get(path) as
       | Row
       | undefined;
-    return row && fromRow(row);
+    return row && this.savedView(row);
   }
 
   /** The registered repository whose working folder `path` is, however either path is spelled. */
