@@ -289,6 +289,11 @@ Each input the first mate is served opens with one context, and a context carrie
   A computer added by its address carries `ssh` there, its address and this computer's connection to it, and while any does, `computers` adds the rule for using that reach (`docs/devices.md`, "What the first mate knows of SSH").
 - **The facts of one input.**
   `as_of`, `captain_resolutions`, `thread_activity`, `visible_card_hint`, `about`, `captain_at` and `recovery` belong to the input they ride and are sent whenever they apply.
+- **Its crew rows are read first.**
+  In the app, the `crew` rows are read on main-thread turns of their own just before the turn that builds and sends the input (`ContextReadAhead`, `src/core/orchestrator/contextReadAhead.ts`), so building a context and starting its turn never hold the thread together.
+  An input is of one moment, so those rows are used only while nothing has been written to the saved record since they were read, and for a second at most; otherwise they are read again, up to three times, and then in the turn that builds the input.
+  The first context after the app starts also makes its other long reads once ahead, each on a turn of its own, since each is slow the first time.
+  The input that follows a fold inside a running turn is built whole at once, because the turn's next request must read it.
 - **The crew lists started work.**
   `crew` lists every active task: running, idle, paused, held, and work on a computer that cannot be reached.
   Unstarted work is the `backlog` section's count per project, one row per project beside the note `backlog_note`, so a count that moves sends that project's row alone; the `tasks` query reads it, a page at a time: a list that stops short names the `next` that alone reads its later pages from the one cut its first page took, under that page's filters, and a `next` whose cut is no longer kept, or was taken by an earlier session's tool, is refused.
