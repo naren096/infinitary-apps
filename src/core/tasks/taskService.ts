@@ -353,6 +353,8 @@ export class TaskService {
   readonly projects: ProjectStore;
   private readonly writer: TaskWriter;
   private readonly moves: ProjectMoveContext;
+  /** What `keepTimeAtClose` set to read a close's time ahead. */
+  private aheadOfClose?: (record: TaskRecord) => Promise<void> | undefined;
 
   constructor(private readonly options: TaskServiceOptions) {
     this.writer = new TaskWriter(options);
@@ -742,6 +744,11 @@ export class TaskService {
 
   timeline(id: string): TaskEvent[] {
     return this.writer.events.listFor(id);
+  }
+
+  /** The task's events of `kinds`, in the timeline's order, decoding no other. */
+  eventsOfKinds(id: string, kinds: readonly TaskEvent["kind"][]): TaskEvent[] {
+    return this.writer.events.listOfKinds(id, kinds);
   }
 
   /** The task's events of `kind` dated inside [since, until], decoding no other. */
@@ -1469,10 +1476,29 @@ export class TaskService {
   /**
    * How a close reads the task's time to keep its totals (docs/task-record.md,
    * "A finished task's time, kept"): the read its Timeline tab draws, which
-   * needs owners built after this service.
+   * needs owners built after this service. `ahead` reads the long part of it
+   * a slice at a time, leaving `read` only what was written since; it answers
+   * undefined when nothing is left to read.
    */
-  keepTimeAtClose(read: (record: TaskRecord) => TaskTime): void {
+  keepTimeAtClose(
+    read: (record: TaskRecord) => TaskTime,
+    ahead?: (record: TaskRecord) => Promise<void> | undefined,
+  ): void {
     this.writer.timeAtClose = read;
+    this.aheadOfClose = ahead;
+  }
+
+  /**
+   * Reads ahead what this open task's close will keep (`keepTimeAtClose`);
+   * undefined when a close now would wait for nothing. A read ahead that
+   * fails leaves the whole read to the close, so it never rejects.
+   */
+  readAheadOfClose(id: string): Promise<void> | undefined {
+    const record = this.get(id);
+    if (!record || TaskService.isClosed(record)) return undefined;
+    return this.aheadOfClose?.(record)?.catch((caught: unknown) => {
+      console.warn("[tasks] reading a closing task's sessions ahead failed:", caught);
+    });
   }
 
   /** Close the record (`recordCloses.ts`). */

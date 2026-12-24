@@ -1119,6 +1119,20 @@ export class TaskEventStore {
   }
 
   /**
+   * A task's events of `kinds`, oldest first as `listFor` has them, so its
+   * others (its reports, steers and progress) are neither read nor decoded.
+   */
+  listOfKinds(taskId: string, kinds: readonly TaskEventKind[]): TaskEvent[] {
+    const rows = prepared(
+      this.db,
+      // i18n-exempt: SQL, never shown to a person
+      `SELECT * FROM task_events ${indexedBy(this.db, "task_events_task_kind_at")}
+       WHERE task_id = ? AND kind IN (SELECT value FROM json_each(?)) ORDER BY at, id`,
+    ).all(taskId, JSON.stringify(kinds)) as Row[];
+    return rows.map(fromRow);
+  }
+
+  /**
    * A task's `ask` events and the `note` events that save an origin, oldest
    * first: all a card's origin walk reads (`originAbout`, INF-2326). The walk
    * runs for every open card on each first mate turn, and a task's other
