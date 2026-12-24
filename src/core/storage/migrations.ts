@@ -1,5 +1,5 @@
 import { addCardLinkInput } from "../cardLinks/cardLinkInputStore";
-import { addCardLinks } from "../cardLinks/cardLinkStore";
+import { addCardLinks, addCardLinkUnlimited } from "../cardLinks/cardLinkStore";
 import { addColumn } from "./addColumn";
 import {
   addCardAfterMerge,
@@ -1786,4 +1786,7 @@ export const MIGRATIONS: readonly Migration[] = [
   // A task's stay (docs/saved-data-compatibility.md, "A task's stay"): its
   // own comment says what and how to undo it.
   addTaskStays,
+  // Whether the share service counts this first mate's open links; its own
+  // comment says what and how to undo it.
+  addCardLinkUnlimited,
 ];

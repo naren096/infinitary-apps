@@ -1143,6 +1143,7 @@ cardSavedResetCrewWaitsThere	where
 cardSavedResetsNow	account,count	count
 cardSavedResetsOpenPage	site	
 cardShareAllowance	inUse,links	
+cardShareAllowanceUnlimited	count	count
 cardShareChanged		
 cardShareClose		
 cardShareClosed		

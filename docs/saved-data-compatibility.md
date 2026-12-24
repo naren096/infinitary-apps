@@ -1329,6 +1329,10 @@ A second migration adds three tables for what came in from a link (`addCardLinkI
 The tables hold strangers' words: no published view, prompt, search or report reads them.
 An older build refuses the profile for the same reason; undoing the migration drops the three tables and removes its history row.
 
+A third migration adds `unlimited` to `card_link_fingerprint` (`addCardLinkUnlimited`, the same file): 1 while the share service's newest answer about a new link counted no open links for this first mate, 0 once it counted them (`docs/card-links.md`, "The allowance").
+It is null on a row saved before, which reads as counted, so nothing is rewritten.
+`CardLinkStore` is its only writer and no published view reads it; an older build refuses the profile for the same reason, and undoing the migration drops the column and removes its history row.
+
 ## Secrets set to Always allowed
 
 Secrets' protected authority record (`<userData>/secrets/authority.json`) may carry a top-level `alwaysAllowed`, the references of the secrets set to Always allowed (`docs/secrets.md`, "Always allowed").
