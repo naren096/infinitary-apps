@@ -638,6 +638,7 @@ export class AutomaticPlacement {
           const shown = placementWait(
             decision.candidates.map((row) => ({
               name: nameOf(row.computerId),
+              ...(row.computerId === null ? { here: true as const } : {}),
               rejections: row.rejections,
               ...(row.reach ? { reach: row.reach } : {}),
               ...(this.updating(row.computerId) ? { updating: true as const } : {}),
