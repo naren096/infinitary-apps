@@ -61,7 +61,6 @@ import { sourceContext, sourceIdentity } from "../selfSource/resolve";
 import { serveAnswerFiles } from "../session/answerFiles";
 import { SESSION_COMPACTION } from "../session/compaction";
 import {
-  type ConversationFacts,
   CREWMATE_RETRIES,
   conversationBusy,
   conversationWorking,
@@ -96,6 +95,7 @@ import { SecretUsesThere } from "./secretUses";
 import type { SessionHostOptions } from "./sessionHostOptions";
 import { messageOf, type OutboxTask, SessionHostOutbox } from "./sessionHostOutbox";
 import { heldStay, type StayHost, stayOf } from "./sessionHostStay";
+import { SessionHostWork } from "./sessionHostWork";
 import { recordName, rewriteSessionRecords } from "./sessionRecordFiles";
 import { refuseSessionOpen, refuseSessionPrompt } from "./sessionRefusals";
 import {
@@ -254,8 +254,6 @@ class NothingOpened extends Error {
 
 export class SessionHost {
   private readonly held = new Map<string, Held>();
-  private readonly workingListeners = new Set<(working: boolean) => void>();
-  private workingNow = false;
   /** Each task's Secrets uses here, kept across its grants so an intent answers its first use. */
   private readonly secretUses = new Map<string, SecretUsesThere>();
   private readonly now: () => number;
@@ -273,6 +271,7 @@ export class SessionHost {
   private readonly stopHearingOutboxes: () => void;
   /** Every job's end this computer's tasks wait on, and each open Claude client's background tasks. */
   private readonly jobEnds: JobEnds;
+  private readonly work: SessionHostWork<Held>;
 
   constructor(private readonly options: SessionHostOptions) {
     this.now = options.now ?? Date.now;
@@ -304,10 +303,15 @@ export class SessionHost {
       now: () => this.now(),
       log: (line) => this.log(line),
     });
+    this.work = new SessionHostWork({
+      held: this.held,
+      clientTasks: (task) => this.jobEnds.clientTasks(task).size,
+      runningJobs: (task) => options.runningJobCount?.(task) ?? 0,
+    });
     this.updates = new UpdateSaves({
       held: this.held,
       stopped: () => this.stopped,
-      busy: (held) => conversationBusy(this.facts(held)),
+      busy: (held) => conversationBusy(this.work.facts(held)),
       writeOut: (held) => this.outbox.writeOut(held),
       flushed: (held) => {
         held.endPending?.();
@@ -321,7 +325,7 @@ export class SessionHost {
       tasks: options.tasks,
       hold: (task) => this.hold(task),
       remember: (held, orderId, answer) => this.remember(held, orderId, answer),
-      busy: (held) => conversationBusy(this.facts(held)),
+      busy: (held) => conversationBusy(this.work.facts(held)),
       releaseConversation: (held) => this.releaseConversation(held),
     };
     // A turn left running by a quit, or a crash, ended then: say so first.
@@ -373,9 +377,17 @@ export class SessionHost {
     return this.held.get(task)?.spec?.taskKey ?? null;
   }
 
+  working(task: string): boolean {
+    return this.work.working(task);
+  }
+
+  onWorking(listener: (working: boolean) => void): () => void {
+    return this.work.onWorking(listener);
+  }
+
   jobsChanged(): void {
     if (this.stopped) return;
-    this.tellWorking();
+    this.work.changed();
     for (const held of this.held.values()) this.recordJobs(held);
   }
 
@@ -636,7 +648,7 @@ export class SessionHost {
         if (!held.session) return { ok: true, letGo: true };
         // A conversation in a turn, or carrying on by itself, keeps its client;
         // the idle form also keeps one whose client runs background work.
-        if (keepsClient(this.facts(held), detach.idle === true)) {
+        if (keepsClient(this.work.facts(held), detach.idle === true)) {
           answer = { ok: true, letGo: false };
           break;
         }
@@ -801,11 +813,11 @@ export class SessionHost {
       // and a new one opens, and one still in a turn opens nothing yet, so
       // the home asks again (`fresh-open.md`).
       if (spec.fresh && !reattach) {
-        if (conversationBusy(this.facts(held)))
+        if (conversationBusy(this.work.facts(held)))
           throw new Error(
             "This task's conversation is still in a turn here, so its new one opens once that ends.",
           );
-      } else if (conversationBusy(this.facts(held)) || !moved()) {
+      } else if (conversationBusy(this.work.facts(held)) || !moved()) {
         this.recordJobs(held, true);
         return this.stateOf(held);
       }
@@ -1088,7 +1100,7 @@ export class SessionHost {
               // A client that ended (`count` unknown) took what it ran with it.
               if (event.count === undefined) this.jobEnds.clientEnded(held.task);
               else if (!held.state.closed) this.jobEnds.clientNamed(held.task, event.tasks);
-              this.tellWorking();
+              this.work.changed();
               return;
             }
             this.record(held, event);
@@ -1183,7 +1195,7 @@ export class SessionHost {
     // Files from outside in its hand-over folder go first, whatever its conversation is doing.
     for (const file of asked.files ?? [])
       await rm(join(folders.temp, HANDOVER_IN_DIR_NAME, file), { force: true });
-    if (conversationWorking(this.facts(held))) return { status: "waiting", files: [] };
+    if (conversationWorking(this.work.facts(held))) return { status: "waiting", files: [] };
     const rule = dueRule(asked.kinds);
     const token = held.session ? crewmateResumeToken(held.session.resume()) : undefined;
     const claude = this.options.claudeConfigDirs?.();
@@ -1199,7 +1211,7 @@ export class SessionHost {
     }
     if (due.length === 0) return { status: "unchanged", files: [] };
     // A turn may have started while the files were read.
-    if (conversationWorking(this.facts(held))) return { status: "waiting", files: [] };
+    if (conversationWorking(this.work.facts(held))) return { status: "waiting", files: [] };
     const session = held.session;
     const reopen =
       session && held.spec
@@ -1235,30 +1247,6 @@ export class SessionHost {
     return { status, files: changed, ...(state ? { state } : {}) };
   }
 
-  /** Whether a turn, or background work of its client, runs for the task here now. */
-  working(task: string): boolean {
-    const held = this.held.get(task);
-    return held !== undefined && conversationWorking(this.facts(held));
-  }
-
-  /**
-   * What this computer knows of the conversation now, for the rules both
-   * sides share (`conversationBusy`). Its live session follows Claude's or
-   * Pi's own start and stop signals (INF-2332), so it answers for a
-   * prompt's turn and for a turn the crewmate carries on by itself alike. A
-   * prompt's turn this computer started counts from its start until its end
-   * is written (`running`), which covers the moment between the session
-   * settling and that end.
-   */
-  private facts(held: Held): ConversationFacts {
-    return {
-      opening: held.opening !== null,
-      turn: held.state.running !== undefined,
-      streaming: held.session?.isStreaming() === true,
-      clientTasks: this.jobEnds.clientTasks(held.task).size,
-    };
-  }
-
   private async releaseConversation(held: Held): Promise<void> {
     await held.following?.();
     held.following = null;
@@ -1272,7 +1260,7 @@ export class SessionHost {
     held.backend = null;
     if (!session) return;
     this.jobEnds.clientEnded(held.task);
-    this.tellWorking();
+    this.work.changed();
     session.dispose();
     await session.closed().catch(() => undefined);
     held.releasePersonal?.();
@@ -1462,7 +1450,7 @@ export class SessionHost {
     this.options.killJobs?.(held.task);
     // Its client's background tasks end with it, and nobody waits on them.
     this.jobEnds.clientClosed(held.task);
-    this.tellWorking();
+    this.work.changed();
     // Its browser goes with it, copying a saved sign-in back as any stop
     // does, and its commands answer nothing more.
     this.options.commands?.close(held.task);
@@ -1505,7 +1493,7 @@ export class SessionHost {
     await tasks.forgetOutbox(held.task);
     tasks.remove(held.task);
     this.held.delete(held.task);
-    this.tellWorking();
+    this.work.changed();
   }
 
   private conversation(held: Held): ModelSession {
@@ -1756,34 +1744,7 @@ export class SessionHost {
       event.type === "continuation_started" ||
       event.type === "continuation_ended"
     )
-      this.tellWorking();
-  }
-
-  /**
-   * Hears whether any work runs here, at once and as it changes: a turn, a
-   * crewmate's own continuation, or a background run it left going after
-   * either. This computer's hold follows it (docs/helper.md, "Staying awake
-   * while it works").
-   */
-  onWorking(listener: (working: boolean) => void): () => void {
-    this.workingListeners.add(listener);
-    listener(this.workingNow);
-    return () => {
-      this.workingListeners.delete(listener);
-    };
-  }
-
-  private tellWorking(): void {
-    const working = [...this.held.values()].some(
-      (each) =>
-        each.state.running !== undefined ||
-        each.state.continuing === true ||
-        (this.options.runningJobCount?.(each.task) ?? 0) > 0 ||
-        this.jobEnds.clientTasks(each.task).size > 0,
-    );
-    if (working === this.workingNow) return;
-    this.workingNow = working;
-    for (const listener of this.workingListeners) listener(working);
+      this.work.changed();
   }
 
   /**
