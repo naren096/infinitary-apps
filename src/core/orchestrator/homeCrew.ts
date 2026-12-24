@@ -207,7 +207,7 @@ export function startHomeCrew({
   auth: Pick<PiAuthService, "accountless">;
   /** Every computer's account selector (`HomeRouting.selectors`). */
   selectors: HomeRouting["selectors"];
-  recordReader: Pick<RecordReader, "tasks" | "windowUsage">;
+  recordReader: Pick<RecordReader, "tasks" | "windowUsage" | "mergeQuestion">;
   noteCutOff: HomeQuota["noteCutOff"];
   costLimitStore: CostLimitStore;
   recordUsage: HomeUsage["recordUsage"];
@@ -331,6 +331,8 @@ export function startHomeCrew({
             false,
           ),
         ),
+      ...(host.recordProcess ? { rowsAhead: (input) => recordReader.mergeQuestion(input) } : {}),
+      wordsAhead: (record) => crewRecords.crewTranscripts.readAhead(record.id),
       directions: (repo) => knowledge.directions.applying(repo),
       onUnreadable: (direction) =>
         broadcastEvent({

@@ -21,6 +21,8 @@ import type {
 import type { WindowUsageRow } from "../storage/usageStore";
 import type {
   CostLimitRecentInput,
+  MergeQuestionAnswer,
+  MergeQuestionInput,
   RecordAnswer,
   RecordChild,
   RecordParent,
@@ -114,6 +116,11 @@ export class RecordReader {
   /** A review window's ledger rows by task and model (`UsageStore.windowUsage`). */
   windowUsage(input: WindowUsageInput): Promise<WindowUsageRow[]> {
     return this.read({ kind: "windowUsage", input }) as Promise<WindowUsageRow[]>;
+  }
+
+  /** Reads what the merge question reads of these tasks, so main's own read waits on no disk (`MergeQuestionReads`). */
+  mergeQuestion(input: MergeQuestionInput): Promise<MergeQuestionAnswer> {
+    return this.read({ kind: "mergeQuestion", input }) as Promise<MergeQuestionAnswer>;
   }
 
   /** The commits the record says closed tasks' work was saved as, a page at a time (`savedWorkPage`). */
